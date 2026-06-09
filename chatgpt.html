@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Todo List</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background-color: #f4f6f8;
+    }
+
+    .container {
+      width: 900px;
+      margin: 40px auto;
+      background: #fff;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .top-box {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .top-box input[type="text"] {
+      flex: 1;
+      padding: 12px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 16px;
+    }
+
+    .top-box button {
+      padding: 12px 16px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      background-color: #007bff;
+      color: white;
+      font-size: 15px;
+    }
+
+    .top-box button:hover {
+      background-color: #0056b3;
+    }
+
+    .search-box {
+      margin-bottom: 25px;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 15px;
+    }
+
+    .board {
+      display: flex;
+      gap: 20px;
+    }
+
+    .section {
+      flex: 1;
+      background-color: #f9fafb;
+      border: 1px solid #ddd;
+      border-radius: 10px;
+      padding: 20px;
+      min-height: 300px;
+    }
+
+    .section h2 {
+      margin-top: 0;
+      margin-bottom: 15px;
+      font-size: 20px;
+      border-bottom: 2px solid #ddd;
+      padding-bottom: 10px;
+    }
+
+    .count {
+      font-size: 14px;
+      color: #666;
+      margin-bottom: 15px;
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    li {
+      background: white;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      margin-bottom: 10px;
+      padding: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .todo-text {
+      flex: 1;
+      word-break: break-word;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 6px;
+    }
+
+    .btn-group button {
+      border: none;
+      border-radius: 6px;
+      padding: 7px 10px;
+      cursor: pointer;
+      color: white;
+      font-size: 13px;
+    }
+
+    .start-btn {
+      background-color: #28a745;
+    }
+
+    .cancel-btn {
+      background-color: #ffc107;
+      color: black !important;
+    }
+
+    .delete-btn {
+      background-color: #dc3545;
+    }
+
+    .empty {
+      color: #999;
+      text-align: center;
+      padding: 20px 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Todo List</h1>
+
+    <div class="top-box">
+      <input type="text" id="todoInput" placeholder="할 일을 입력하세요" />
+      <button onclick="addTodo()">저장</button>
+      <button onclick="clearAll()">전체삭제</button>
+    </div>
+
+    <div class="search-box">
+      <input type="text" id="searchInput" placeholder="검색어를 입력하세요" oninput="render()" />
+    </div>
+
+    <div class="board">
+      <div class="section">
+        <h2>해야 할 일</h2>
+        <div class="count" id="todoCount"></div>
+        <ul id="todoList"></ul>
+      </div>
+
+      <div class="section">
+        <h2>하는 중</h2>
+        <div class="count" id="progressCount"></div>
+        <ul id="progressList"></ul>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================
+    // 의사코드
+    // 1. 해야 할 일 배열과 하는 중 배열을 만든다.
+    // 2. 저장 버튼을 누르면 input 값을 배열에 추가한다.
+    // 3. render 함수로 화면에 목록을 출력한다.
+    // 4. "하는중" 버튼을 누르면 해야 할 일 배열에서 제거 후 하는 중 배열로 이동한다.
+    // 5. "취소" 버튼을 누르면 하는 중 배열에서 제거 후 해야 할 일 배열로 이동한다.
+    // 6. 검색창에 입력하면 해당 단어가 포함된 항목만 출력한다.
+    // 7. 전체삭제 버튼을 누르면 두 배열을 모두 비운다.
+    // =========================
+
+    let todoArr = [];
+    let progressArr = [];
+
+    // 할 일 추가 함수
+    function addTodo() {
+      const input = document.getElementById("todoInput");
+      const text = input.value.trim();
+
+      if (text === "") {
+        alert("할 일을 입력해주세요.");
+        return;
+      }
+
+      const todoObj = {
+        id: Date.now(),
+        text: text
+      };
+
+      todoArr.push(todoObj);
+      input.value = "";
+      render();
+    }
+
+    // 해야 할 일 -> 하는 중 이동
+    function moveToProgress(id) {
+      const index = todoArr.findIndex(todo => todo.id === id);
+
+      if (index !== -1) {
+        const moveItem = todoArr[index];
+        progressArr.push(moveItem);
+        todoArr = todoArr.filter(todo => todo.id !== id);
+        render();
+      }
+    }
+
+    // 하는 중 -> 해야 할 일 이동
+    function moveToTodo(id) {
+      const index = progressArr.findIndex(todo => todo.id === id);
+
+      if (index !== -1) {
+        const moveItem = progressArr[index];
+        todoArr.push(moveItem);
+        progressArr = progressArr.filter(todo => todo.id !== id);
+        render();
+      }
+    }
+
+    // 해야 할 일 삭제
+    function deleteTodo(id) {
+      todoArr = todoArr.filter(todo => todo.id !== id);
+      render();
+    }
+
+    // 하는 중 삭제
+    function deleteProgress(id) {
+      progressArr = progressArr.filter(todo => todo.id !== id);
+      render();
+    }
+
+    // 전체 삭제
+    function clearAll() {
+      const isOk = confirm("정말 전체 삭제하시겠습니까?");
+      if (!isOk) return;
+
+      todoArr = [];
+      progressArr = [];
+      render();
+    }
+
+    // 검색 함수
+    function getFilteredData(arr) {
+      const keyword = document.getElementById("searchInput").value.toLowerCase().trim();
+
+      if (keyword === "") {
+        return arr;
+      }
+
+      return arr.filter(item => item.text.toLowerCase().includes(keyword));
+    }
+
+    // 해야 할 일 화면 출력
+    function renderTodoList() {
+      const todoList = document.getElementById("todoList");
+      const filteredTodo = getFilteredData(todoArr);
+
+      document.getElementById("todoCount").innerText = `총 ${filteredTodo.length}개`;
+
+      if (filteredTodo.length === 0) {
+        todoList.innerHTML = `<li class="empty">목록이 없습니다.</li>`;
+        return;
+      }
+
+      todoList.innerHTML = filteredTodo.map(item => {
+        return `
+          <li>
+            <span class="todo-text">${item.text}</span>
+            <div class="btn-group">
+              <button class="start-btn" onclick="moveToProgress(${item.id})">하는중</button>
+              <button class="delete-btn" onclick="deleteTodo(${item.id})">삭제</button>
+            </div>
+          </li>
+        `;
+      }).join("");
+    }
+
+    // 하는 중 화면 출력
+    function renderProgressList() {
+      const progressList = document.getElementById("progressList");
+      const filteredProgress = getFilteredData(progressArr);
+
+      document.getElementById("progressCount").innerText = `총 ${filteredProgress.length}개`;
+
+      if (filteredProgress.length === 0) {
+        progressList.innerHTML = `<li class="empty">목록이 없습니다.</li>`;
+        return;
+      }
+
+      progressList.innerHTML = filteredProgress.map(item => {
+        return `
+          <li>
+            <span class="todo-text">${item.text}</span>
+            <div class="btn-group">
+              <button class="cancel-btn" onclick="moveToTodo(${item.id})">취소</button>
+              <button class="delete-btn" onclick="deleteProgress(${item.id})">삭제</button>
+            </div>
+          </li>
+        `;
+      }).join("");
+    }
+
+    // 전체 렌더링
+    function render() {
+      renderTodoList();
+      renderProgressList();
+    }
+
+    // 엔터키 입력 시 추가
+    document.getElementById("todoInput").addEventListener("keydown", function(e) {
+      if (e.key === "Enter") {
+        addTodo();
+      }
+    });
+
+    render();
+  </script>
+</body>
+</html>

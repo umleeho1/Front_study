@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>회원가입</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: #f5f7fa;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .container {
+      width: 400px;
+      background: white;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    /* 기본 label은 그대로 block 유지 */
+    label {
+      font-size: 14px;
+      font-weight: bold;
+      display: block;
+      margin-top: 10px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 10px;
+      margin-top: 5px;
+      border-radius: 8px;
+      border: 1px solid #ddd;
+    }
+
+    .row {
+      display: flex;
+      gap: 10px;
+    }
+
+    .row input {
+      flex: 1;
+    }
+
+    .inline-group {
+      display: flex;
+      gap: 15px;  /*아이템들 사이의 간격*/
+      flex-wrap: wrap; /*flex 아이템이 한 줄에 다 안 들어가면 다음 줄로 넘어가게 한다*/
+      margin-top: 5px;
+    }
+
+    .inline-group label {
+      align-items: center;
+      gap: 5px;
+      font-weight: normal;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .inline-group input {
+      width: auto; /* 👉 체크박스 width 깨지는거 방지 */
+      margin: 0;
+    }
+
+    button {
+      width: 100%;
+      margin-top: 20px;
+      padding: 12px;
+      border: none;
+      border-radius: 10px;
+      background: #4f46e5;
+      color: white;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #4338ca;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+    <h2>회원가입</h2>
+
+    <form action="/register" method="POST">
+
+      <label>아이디</label>
+      <input type="text" name="userid" required>  <!-- 유효성 체크 옵션-->
+
+      <label>비밀번호</label>
+      <input type="password" name="password" required>
+
+      <label>비밀번호 확인</label>
+      <input type="password" name="password_confirm" required>
+
+      <label>이름</label>
+      <input type="text" name="username">
+
+      <label>이메일</label>
+      <input type="email" name="email" required>
+
+      <label>전화번호</label>
+      <div class="row">
+        <input type="text" name="phone1" placeholder="010">
+        <input type="text" name="phone2" placeholder="1234">
+        <input type="text" name="phone3" placeholder="5678">
+      </div>
+
+      <label>생년월일</label>
+      <input type="date" name="birth">
+
+      <label>성별</label>
+      <div class="inline-group">
+        <!-- name속성이 같아야 함.. radio는 택1-->
+       <input type="radio" name="gender" value="male"> 남자
+       <input type="radio" name="gender" value="female"> 여자
+      </div>
+
+      <label>관심분야</label>
+      <div class="inline-group">
+        <!-- checkbox는 다중 선택 가능-->
+        <input type="checkbox" name="interest" value="frontend"> 프론트엔드
+        <input type="checkbox" name="interest" value="backend"> 백엔드
+        <input type="checkbox" name="interest" value="ai"> AI
+      </div>
+
+      <label>지역</label>
+      <select name="region">
+        <option value="">선택하세요</option>
+        <option value="seoul">서울</option>
+        <option value="busan">부산</option>
+        <option value="gyeonggi">경기</option>
+      </select>
+
+      <label>자기소개</label>
+      <textarea name="intro" rows="3"></textarea>
+
+      <button type="submit">회원가입</button>
+
+    </form>
+  </div>
+
+</body>
+</html>

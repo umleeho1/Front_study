@@ -1,0 +1,238 @@
+/* 기본 배경 및 폰트 설정 */
+body {
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif;
+    background-color: #f0f2f5;
+    margin: 0;
+    padding: 0;
+    color: #333;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* 헤더 영역 */
+header {
+    background-color: #2c3e50;
+    color: white;
+    padding: 30px 20px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+header h2 { margin: 0; }
+
+/* 검색 박스 */
+.search-box {
+    display: flex;
+    align-items: stretch;
+    width: 100%;
+    max-width: 400px;
+}
+
+#searchInput {
+    flex: 1;
+    padding: 12px 15px;
+    border: none;
+    border-radius: 4px 0 0 4px;
+    outline: none;
+    font-size: 1rem;
+}
+
+#searchBtn {
+    width: 50px;
+    background-color: #3498db;
+    border: none;
+    border-radius: 0 4px 4px 0;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#searchBtn img {
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
+}
+
+/* 네비게이션 */
+nav {
+    background-color: #34495e;
+    padding: 12px;
+    text-align: center;
+    overflow-x: auto;
+    white-space: nowrap;
+}
+
+nav span {
+    color: #bdc3c7;
+    margin: 0 15px;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+nav span:hover { color: white; }
+
+/* 메인 레이아웃 */
+main {
+    max-width: 1200px;
+    margin: 20px auto;
+    padding: 0 20px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* 입력 섹션 (등록 및 전체삭제 버튼 포함) */
+.Input {
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+}
+
+.Input input {
+    padding: 10px 12px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 0.9rem;
+}
+
+#addBtn, #deleteAllBtn {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.2s;
+}
+
+#addBtn {
+    background-color: #27ae60;
+    color: white;
+}
+
+#addBtn:hover { background-color: #219150; }
+
+#deleteAllBtn {
+    background-color: #e74c3c;
+    color: white;
+}
+
+#deleteAllBtn:hover { background-color: #c0392b; }
+
+/* 3단 선택 섹션 */
+.Select {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr 1.5fr;
+    gap: 20px;
+    align-items: start;
+}
+
+article {
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    min-height: 400px;
+}
+
+article h2 {
+    font-size: 1.2rem;
+    border-bottom: 2px solid #3498db;
+    padding-bottom: 12px;
+    margin-top: 0;
+    color: #2c3e50;
+}
+
+/* 서버 버튼 스타일 */
+.ServerSelect button {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 8px;
+    border: 1px solid #eee;
+    border-radius: 4px;
+    background: #f8f9fa;
+    cursor: pointer;
+    font-weight: 500;
+    transition: 0.2s;
+}
+
+.ServerSelect button:hover {
+    background-color: #3498db;
+    color: white;
+    border-color: #3498db;
+}
+
+/* 캐릭터 리스트 및 개별 삭제 버튼 */
+.CharacterSelect ul { list-style: none; padding: 0; }
+
+.CharacterSelect li {
+    display: flex;
+    align-items: center;
+    padding: 12px 10px;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.CharacterSelect span {
+    flex: 1;
+    font-weight: 500;
+}
+
+.CharacterSelect button {
+    margin-left: 5px;
+    padding: 6px 10px;
+    font-size: 0.8rem;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+/* 상세보기 버튼 */
+.CharacterSelect button:nth-of-type(1) {
+    background-color: #95a5a6;
+    color: white;
+}
+.CharacterSelect button:nth-of-type(1):hover { background-color: #7f8c8d; }
+
+/* 개별 삭제 버튼 */
+.CharacterSelect button:nth-of-type(2) {
+    background-color: #ff7675;
+    color: white;
+}
+.CharacterSelect button:nth-of-type(2):hover { background-color: #e17055; }
+
+/* 상세 정보 스타일 */
+.CharacterInfo div p {
+    margin: 15px 0;
+    font-size: 1.1rem;
+    padding-bottom: 8px;
+    border-bottom: 1px dashed #eee;
+}
+
+/* 푸터 영역 */
+footer {
+    background-color: #2c3e50;
+    color: #bdc3c7;
+    padding: 40px 20px;
+    text-align: center;
+    border-top: 4px solid #3498db;
+}
+
+.footer-info strong { color: white; }
+.footer-links { margin: 15px 0; }
+.footer-links span { margin: 0 10px; font-size: 0.9rem; cursor: pointer; }
+.copyright { font-size: 0.8rem; margin-top: 15px; color: #7f8c8d; }

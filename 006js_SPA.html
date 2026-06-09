@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<!--  주제 :  SPA 개발
+    클라이언트에서 서버의 데이터를 사용자에게 보여 주는 화면
+    대시보드라고 표현합니다.
+    대시보드는 백엔드의 데이터를 사용자에게 보여 주는 시각화 관점
+    대시보드 레이아웃 등 디자인 능력은 중요한 영역
+    홈페이지도 대시보드를 만드는 작업이라고 볼 수 있다.
+    SPA 라는 것은 단일 페이지 어플리케이션이라는 뜻으로
+    한개의 화면에서 전체가 아닌 일부만 변경되면서 
+    필요한 부분만 동적으로 업데이트 되는 것이다.
+    참고로 MPA는 링크 클릭시 화면 전체페이지를 새로 고침.
+    이 방식은 화면이 새로 고침 하면서 잠시 깜빡여서
+    몰입도가 떨어 질 수 있다.
+    서버는 html문서를 완성해서 보내 줘야 한다.
+    반면 SPA는 서버로 부터 데이터를 JSON같은 타입으로 받아서
+    브라우저가 동적으로 데이터를 표현하기 때문에
+    서버의 부담이 적고, 클라이언트 입장에서는 화면이 깜빡거리지 
+    않고 부드럽게 전환이 가능하다.
+    요즘은, SPA방식으로 많이 개발을 한다.
+    이전에 html에서 a tag로 페이지를 이동한 것은 MPA에 속한다.
+    SPA방식으로 개발을 하면, 백엔드는 데이터만 주면 된다.
+    백엔드가 빅데이터, 웹, 인공지능 등 개발 목적이 다르더라도
+    클라이언트에 데이터만 주면 된다.
+    이 데이터는 대게 객체 타입이며 데이터를 전송하고받는 목적이다.
+    이를 JSON이라고 한다.
+    쉽게 말하면 서버랑 클라이언트가 객체 타입으로 주고 받는 포멧
+
+    이력서 한 줄 팁: 000데이터로 000 주제의 프로젝트에서
+    JS를 사용하여 SPA 기법으로 대시보드 작성.
+
+    오늘 배운 내용을 정리한다면.
+    초급: 자바스크립트에서 변수와 조건문 반복문 DOM제어
+    중급: 00주제로 SPA기반 대시보드 작성.
+            대시보드를 이렇게 레이아웃을 해서 사용자에게
+            000 편의성을 제공
+
+    오늘은 단일 클라이언트에서 SPA방식으로 공부..
+    추후에는 서버에서 데이터를 받아오는 것을 진행..
+    {       // {} 객체 타입 age,name 키이다.
+        "age":40
+        "name":"kimtr"
+        "hobby":{
+                "hobby1" :"낚시"
+        }
+    }
+    
+    시나리오 이 데이터를 서버로 부터 받았다고한다.
+    클라이언트가 취미만 수집하고 싶어요.. 빅데이터, 데이터 처리
+    빅데이터를 개발하기 가장 좋은 환경이 파이썬이다.
+    빅데이터는 코드가아니라 설계관점..
+
+-->
+<body>
+    <!-- 오늘 기술적인 관점에서는 다음과 같이 정리합시다.
+     1. 변수와 상수와 스코프
+     2. DOM이란 무엇인가? 브라우저가 로딩할 때 태그의 족보
+     3. 조건문과 반복문
+     4. 1번 2번 3번 기술을 활용하여 SPA방식으로 대시보드.-->
+     <h2 id ="title"> 문자를 입력하면 문자의 정보를 출력</h2>
+     <input id="inputText" type="text" placeholder="입력">
+     <button id="showBtn">출력내용</button>
+     <div id="display">출력내용</div>
+</body>
+</html>
+
+<script>
+//참고로 <scrpt>는 문서를 동적으로 제어 하기 위한 것
+//html문서나 css는 화면디자인입니다.
+// 맨 뒤에 스크립트를 배치하는 이유는 문서를 먼저 로딩해라
+// 그래서 사용자가 너무 오래 기다리게 하지 말자
+// 문서 로딩 후 기능을 로딩하는게 화면을 더 빨리 보여주는 순서
+
+// 실무적인 흐름 ? 문자를 입력 >  버튼을 클릭 > 처리 > 보여주기
+// 필요한 태그를 가져온다
+// const사용하는 이유는 가져온 객체인데 내 맘대로 바꾸면 안됨
+const input = document.getElementById('inputText')
+const btn = document.getElementById('showBtn')
+const display = document.getElementById('display')
+//개발시 이해를 돕기 위해서 확인을 하는 습관을 들입시다.
+console.log(input)
+console.log(btn)
+console.log(display)
+// 확인방법은 실행후 크롬f12번  콘솔에서 확인
+// 확인이 끝나면 주석처리 하거나 삭제..
+
+//클릭시.. 태그에 이벤트를 처리..
+//btn을 이벤트 처리하겠겠다. click 이벤트가 발생하면 함수로 처리한다.
+//여기서 함수는() => { }
+//이 함수를 화살표함수 또는 람다식이라고 합니다.
+//왜 함수 이름이 없느냐? 1. 편하니까 2. 가독성이 좋다 함수생각안하니까
+// 그리고 많이들 이렇게 합니다. 레벨업으로 정리하자면 this때문에
+//재사용성을 생각하지 않고.. 함수로 처리..
+//만약 재사용성을 생각한다면, 선언함수로
+//레벨업: 함수의 종류에 따라 this가 달라짐..
+//this는 나의 주인이 누구?
+ btn.addEventListener('click',()=>{ // window
+    // alert(this)
+    const data = input.value; //input객체 타입 text
+                                //이객체에서 사용자가 입력한 값
+    const length = data.length
+    console.log(data, typeof(data)) // 디버깅
+    //타입이 스트링이다.. 데이터 스트링 타입
+    // 앞뒤 공간 제거, 길이 같은 유효성 검사, 잘라내기, 붙히기
+    // 응용> 자바스크립트 스트링 함수..
+    //생성형 ai 가답을 안줘도 내가 찾아 낼 수있다..  < 능력
+    console.log(length,typeof(length))
+    console.log(data.includes("@"),typeof(data.includes("@")))
+
+    //출력
+    //위에서 객체에 저장된 화면에서 보이는 값을 가져올 때 value
+    //그래서 이번에는 그 값을 변경하기 위해 다음과 코드 작성
+    //그런데 안먹힌다.
+    // display.value = data;
+    // display.textContent=data;
+    // console.log(display,typeof(display))
+    // console.log(display.value,typeof(display.value))
+    display.textContent = `입력값:${data}, 길이:${length}`;
+    title.innerText="SPA동작이해"
+});
+// btn.addEventListener('click',function(){ //클릭한 버튼
+//     alert(this)
+//     console.log(this)
+// });
+
+</script>

@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/chracter.css">
+    <title>캐릭터검색</title>
+</head>
+
+<body>
+    <header>
+        <h2>캐릭터검색창</h2>
+        <div class="search-box">
+            <input id="searchInput" type="text" placeholder="닉네임을 입력해주세요 (실시간 검색)">
+            <button id="searchBtn">
+                <img src="img/돋보기.PNG" alt="검색창버튼이미지">
+            </button>
+        </div>
+    </header>
+    <nav>
+        <span>길드</span>
+        <span>랭킹/통계</span>
+        <span>직업 분석</span>
+        <span>코디 분석</span>
+        <span>주화</span>
+        <span>큐브</span>
+        <span>스타포스</span>
+        <span>시뮬레이터</span>
+        <span>본캐부캐</span>
+        <span><a href="mapleUnion.html">유니온</a></span>
+    </nav>
+    <main>
+        <section class="Input">
+            <input id="charName" type="text" placeholder="캐릭터 이름">
+            <input id="charLevel" type="number" placeholder="레벨">
+            <input id="charRole" type="text" placeholder="직업">
+            <input id="charServer" type="text" placeholder="서버명">
+            <button id="addBtn">캐릭터 등록</button>
+            <button id="deleteAllBtn">전체삭제</button>
+        </section>
+        <section class="Select">
+            <article class="ServerSelect">
+            </article>
+            <article class="CharacterSelect">
+            </article>
+            <article class="CharacterInfo">
+            </article>
+        </section>
+    </main>
+    <footer>
+        <div class="footer-content">
+            <div class="footer-info">
+                <p><strong>Character Searcher</strong> | Game Data Project</p>
+                <p>본 사이트는 포트폴리오 용도로 제작되었으며, 게임의 실제 데이터와는 무관합니다.</p>
+            </div>
+            <div class="footer-links">
+                <span>이용약관</span>
+                <span>개인정보처리방침</span>
+                <span>고객센터</span>
+            </div>
+            <p class="copyright">&copy; 2024 Character Searcher. All rights reserved.</p>
+        </div>
+    </footer>  
+
+    <script type="module">
+        // js서비스 불러오기
+        import { CharacterService } from "./CharacterService.js";
+
+        //서비스 인스턴스 생성 및 character배열 복사본 할당
+        const service = new CharacterService();
+        let localMembers = service.getMembers(); //복사본
+
+        document.addEventListener("DOMContentLoaded", () => {
+            const searchInput = document.getElementById("searchInput")
+            const searchBtn = document.getElementById("searchBtn")
+            const serverSelect = document.querySelector(".ServerSelect")
+            const characterSelect = document.querySelector(".CharacterSelect")
+            const characterInfo = document.querySelector(".CharacterInfo")
+            const charName = document.getElementById("charName");
+            const charLevel = document.getElementById("charLevel");
+            const charRole = document.getElementById("charRole");
+            const charServer = document.getElementById("charServer");
+            const addBtn = document.getElementById("addBtn");
+            const deleteAllBtn = document.getElementById("deleteAllBtn");
+
+            const savedServers = localStorage.getItem("userServers");
+            const servers = ["루나", "오로라", "이노시스", "레드", "스카니아", "크로아", "베라", "레드", "유니온", "제니스", "아케인", "노바", "에오스"]
+            const roles = ["렌", "은월", "와일드헌터", "보우마스터", "메르세데스", "윈드브레이커", "아델", "비숍", "데몬어벤져", "아크메이지", "나이트로드"
+                , "소울마스터", "전사", "마법사", "힐러", "키네시스", "바이퍼", "나이트워커", "엔젤릭버스터", "아란", "팬텀", "에반", "김티처"]
+
+            let userServers = savedServers ? JSON.parse(savedServers) : [];
+
+            // 유저의인풋마다 반응해 일치하는 키워드의 캐릭터를 화면에업데이트하는 검색
+            searchInput.addEventListener("input", (e) => {
+                const keyword = e.target.value.trim();
+                if (keyword === "") {
+                    characterSelect.innerHTML = "";
+                    return;
+                }
+                const filtered = localMembers.filter(c => c.name.includes(keyword));
+                showSearchResults(filtered, keyword);
+            });
+
+            //1. 중앙 서비스에 콜백 함수를 등록
+            //2.service.addMember나 removeMember호출시
+            //3.characterservic.js의 addMember나removeMember실행시 Savedata가 호출
+            //4. SaveData함수실행 notify호출
+            //5. notify실행
+            //6.등록해두었던 html들의 콜백함수들이 실행
+            //7.화면랜더링
+            service.subscribe((updatedMembers) => {
+                console.log("storage갱신 (구독자 알림 수신)");
+                localMembers = updatedMembers; // 전달받은 최신 데이터로 복사본 최신화
+
+                // 새로 추가된 서버가 있다면 userServers 명단에 넣기 
+                localMembers.forEach(m => {
+                    if (!userServers.includes(m.server)) {
+                        userServers.push(m.server);
+                    }
+                });
+                //서버갱신로직
+                let activeServers = [];
+                userServers.forEach(srv => {
+                    let hasMember = false; // flag 변수
+                    localMembers.forEach(m => {
+                        if (m.server === srv) {
+                            hasMember = true; // 해당 서버에 캐릭터가 하나라도 있으면 true
+                        }
+                    });
+
+                    if (hasMember) {
+                        activeServers.push(srv); // 캐릭터가 있는 서버만 새 배열에 담기
+                    }
+                });
+                userServers = activeServers; // 정제된 서버 목록으로 교체
+
+                saveData(); // 업데이트된 서버 목록을 로컬 스토리지에 동기화
+                render();   // 화면 다시 그림
+
+                // 만약 현재 보고 있던 서버의 결과창이 비었다면 결과창 비우기
+                const currentTitle = characterSelect.querySelector('h2')?.textContent.replace(" 결과", "");
+                if (currentTitle) {
+                    if (userServers.includes(currentTitle)) {
+                        showCharactersByServer(currentTitle);
+                    } else {
+                        characterSelect.innerHTML = "";
+                    }
+                }
+            });
+
+            //데이터를 로컬 스토리지에 저장 
+            function saveData() {
+                localStorage.setItem("userServers", JSON.stringify(userServers))
+            }
+
+            // 검색 버튼 클릭 이벤트 
+            searchBtn.addEventListener("click", () => {
+                const name = searchInput.value;
+                let flag = false;
+                localMembers.forEach(c => {
+                    if (c.name === name) {
+                        showDetail(c);
+                        flag = true;
+                        return
+                    }
+                });
+                if (!flag) {
+                    alert(`${name}은 없는 캐릭터입니다.`);
+                }
+            });
+
+            //삭제버튼
+            deleteAllBtn.addEventListener("click", () => {
+                if (confirm("모든 데이터를 삭제하시겠습니까?")) {
+                    localStorage.clear();
+                    userServers = []; // 메모리에서도 서버 명단 초기화
+                    location.reload();
+                    alert("모든 데이터가 삭제되었습니다.");
+                }
+            });
+
+            addBtn.addEventListener("click", () => {
+                const name = charName.value
+                const level = parseInt(charLevel.value)
+                const role = charRole.value
+                const server = charServer.value
+
+                if (!servers.includes(server)) {
+                    alert(`${server}는 없는 서버입니다`)
+                    return
+                }
+                if (!roles.includes(role)) {
+                    alert(`${role}는 존재하지 않는 직업입니다.`)
+                    return
+                }
+                if (level < 0 || level > 300) {
+                    alert("유효하지않은 레벨값입니다.")
+                    return
+                }
+
+                // 캐릭터등록 서비스의.addMember호출
+                if (service.addMember(name, level, role, server)) {
+                    alert(`${name} 캐릭터가 등록되었습니다!`);
+                    charName.value = ""; charLevel.value = ""; charRole.value = ""; charServer.value = "";
+                }
+            });
+
+            //화면갱신
+            function render() {
+                serverSelect.textContent = "";
+                const selectHead = document.createElement("h2");
+                selectHead.textContent = "등록된 서버 목록";
+                serverSelect.appendChild(selectHead);
+
+                userServers.forEach(srvName => {
+                    const serverBtn = document.createElement("button");
+                    serverBtn.textContent = srvName;
+                    serverBtn.addEventListener("click", () => {
+                        showCharactersByServer(srvName);
+                    });
+                    serverSelect.appendChild(serverBtn);
+                });
+            }
+
+            function showCharactersByServer(selectedServer) {
+                const filtered = localMembers.filter(c => c.server === selectedServer);
+                showSearchResults(filtered, selectedServer);
+            }
+
+            function showSearchResults(results, title) {
+                characterSelect.textContent = "";
+
+                if (results.length === 0) return;
+
+                const charHead = document.createElement("h2");
+                charHead.textContent = `${title} 결과`;
+                characterSelect.appendChild(charHead);
+
+                const ul = document.createElement("ul");
+                results.forEach(c => {
+                    const li = document.createElement("li");
+                    const charText = document.createElement("span");
+                    charText.textContent = `${c.name} (LV.${c.level}) `;
+
+                    const detailBtn = document.createElement("button");
+                    detailBtn.textContent = "상세보기";
+                    const deleteBtn = document.createElement("button");
+                    deleteBtn.textContent = "삭제";
+
+                    detailBtn.addEventListener("click", () => { showDetail(c); });
+
+                    deleteBtn.addEventListener("click", () => {
+                        // 이름으로 삭제 서비스에 removeMember호출
+                        service.removeMember(c.name);
+                        characterInfo.textContent = "";
+                        alert(`${c.name}이/가 정상적으로 삭제되었습니다. `);
+                    });
+
+                    li.appendChild(charText);
+                    li.appendChild(detailBtn);
+                    li.appendChild(deleteBtn);
+                    ul.appendChild(li);
+                });
+                characterSelect.appendChild(ul);
+            }
+
+            function showDetail(character) {
+                characterInfo.textContent = "";
+                const infoHead = document.createElement("h2");
+                infoHead.textContent = "캐릭터 상세 정보";
+                const infoDiv = document.createElement("div");
+                infoDiv.innerHTML = `<p>이름: ${character.name}</p><p>레벨: ${character.level}</p><p>직업: ${character.role}</p><p>서버: ${character.server}</p>`;
+                characterInfo.appendChild(infoHead);
+                characterInfo.appendChild(infoDiv);
+            }
+
+            render();
+        });
+    </script>
+</body>
+
+</html>

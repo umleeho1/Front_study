@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>메이플 유니온 관리</title>
+    <style>
+        /* CSS 스타일 부분은 기존과 동일하므로 생략합니다 */
+        * { box-sizing: border-box; }
+        :root { --bg: #f3f6fb; --card: #ffffff; --line: #d7dfeb; --line-strong: #aebbd0; --text: #1f2a3d; --sub-text: #5f6c80; --blue: #3b82f6; --blue-soft: #eaf2ff; --shadow: 0 12px 28px rgba(30, 60, 114, 0.08); --radius-xl: 24px; --radius-lg: 18px; --radius-md: 14px; --radius-sm: 10px; }
+        body { margin: 0; font-family: "Pretendard", sans-serif; background: radial-gradient(circle at top left, #eef5ff 0%, #f7f9fc 35%, #eef2f8 100%); color: var(--text); }
+        .page { min-height: 100vh; display: flex; justify-content: center; align-items: center; padding: 32px 20px; }
+        .union-app { width: min(1180px, 100%); background: rgba(255, 255, 255, 0.7); border: 1px solid rgba(255, 255, 255, 0.8); backdrop-filter: blur(10px); border-radius: 32px; box-shadow: 0 20px 50px rgba(50, 70, 110, 0.12); padding: 28px; }
+        .top-banner { background: linear-gradient(135deg, #ffffff 0%, #f7faff 100%); border: 1px solid var(--line); border-radius: 24px; box-shadow: var(--shadow); padding: 22px 26px; margin-bottom: 24px; }
+        .banner-label { font-size: 13px; font-weight: 700; color: var(--blue); margin-bottom: 8px; letter-spacing: 0.04em; }
+        .banner-value { font-size: 1.35rem; font-weight: 800; color: var(--text); line-height: 1.5; word-break: keep-all; }
+        .content-grid { display: grid; grid-template-columns: 360px 1fr; gap: 24px; }
+        .left-panel, .right-panel { display: flex; flex-direction: column; gap: 20px; }
+        .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-xl); box-shadow: var(--shadow); }
+        .image-card { padding: 18px; }
+        .image-box { width: 100%; aspect-ratio: 1 / 1; border-radius: 22px; border: 1px dashed #aebbd0; display: flex; align-items: center; justify-content: center; overflow: hidden; background: #f8fbff; }
+        .image-box img { width: 100%; height: 100%; object-fit: contain; }
+        .summary-card { padding: 22px 24px; display: flex; flex-direction: column; gap: 18px; }
+        .summary-title { font-size: 1.35rem; font-weight: 900; letter-spacing: 0.03em; }
+        .summary-item { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding-bottom: 12px; border-bottom: 1px solid #edf1f7; }
+        .summary-item:last-child { border-bottom: none; padding-bottom: 0; }
+        .summary-label { font-size: 0.98rem; color: var(--sub-text); font-weight: 700; }
+        .summary-value { font-size: 1.4rem; font-weight: 900; color: var(--text); }
+        .form-card { padding: 20px; }
+        .form-title { margin: 0 0 16px; font-size: 1.05rem; font-weight: 800; }
+        .form-group { display: flex; flex-direction: column; gap: 8px; margin-bottom: 14px; }
+        .form-group label { font-size: 0.92rem; font-weight: 700; color: var(--sub-text); }
+        .form-input { width: 100%; height: 40px; border: 1px solid var(--line); border-radius: 12px; padding: 0 12px; background: #fbfdff; outline: none; }
+        .add-btn { width: 100%; height: 52px; border: none; border-radius: 16px; background: linear-gradient(135deg, #3b82f6, #2563eb); color: white; font-size: 1rem; font-weight: 800; cursor: pointer; box-shadow: 0 10px 22px rgba(37, 99, 235, 0.22); }
+        .list-card { padding: 22px; min-height: 500px; display: flex; flex-direction: column; }
+        .list-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; }
+        .list-count { min-width: 42px; height: 32px; border-radius: 999px; background: var(--blue-soft); color: var(--blue); font-weight: 800; display: inline-flex; align-items: center; justify-content: center; }
+        .union-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 12px; }
+        .union-item { border: 1px solid #e7edf6; border-radius: 16px; background: #fff; padding: 16px 18px; display: flex; justify-content: space-between; align-items: center; }
+        .item-left { display: flex; flex-direction: column; gap: 4px; }
+        .item-name { font-size: 0.85rem; color: var(--blue); font-weight: 700; }
+        .item-job { font-size: 1rem; font-weight: 800; }
+        .item-grade { font-size: 0.85rem; color: var(--sub-text); }
+        .item-level { font-weight: 900; color: var(--text); }
+        .delete-btn { border: none; background-color: #ef4444; color: white; padding: 6px 10px; border-radius: 8px; cursor: pointer; font-size: 13px; font-weight: bold; }
+    </style>
+</head>
+
+<body>
+    <div class="page">
+        <main class="union-app">
+            <section class="top-banner">
+                <div class="banner-label">유니온 계산기</div>
+                <div class="banner-value" id="unionNameDisplay">응애 유니온</div>
+            </section>
+
+            <section class="content-grid">
+                <div class="left-panel">
+                    <section class="card image-card">
+                        <div class="image-box">
+                            <img id="characterImageBox" src="images/히순이.jpg" alt="유니온 등급">
+                        </div>
+                    </section>
+
+                    <section class="card form-card">
+                        <h2 class="form-title">캐릭터 추가</h2>
+                        <div class="form-group">
+                            <label>캐릭터 이름</label>
+                            <input type="text" id="nameInput" class="form-input" placeholder="이름을 입력하세요" />
+                        </div>
+                        <div class="form-group">
+                            <label>직업</label>
+                            <input type="text" id="jobInput" class="form-input" placeholder="예: 히어로" />
+                        </div>
+                        <div class="form-group">
+                            <label>레벨</label>
+                            <input type="number" id="levelInput" class="form-input" placeholder="예: 200" />
+                        </div>
+                        <div class="form-group">
+                            <label>서버</label>
+                            <input type="text" id="serverInput" class="form-input" placeholder="예: 루나" />
+                        </div>
+                        <button type="button" id="addBtn" class="add-btn">추가하기</button>
+                    </section>
+                </div>
+
+                <div class="right-panel">
+                    <section class="card summary-card">
+                        <div class="summary-title">TOTAL LEVEL</div>
+                        <div class="summary-item">
+                            <span class="summary-label">레벨 합계</span>
+                            <span class="summary-value" id="totalLevel">0</span>
+                        </div>
+                        <div class="summary-item">
+                            <span class="summary-label">공격대원</span>
+                            <span class="summary-value" id="memberCount">0 / 0</span>
+                        </div>
+                    </section>
+
+                    <section class="card list-card">
+                        <div class="list-header">
+                            <h2 class="list-title" style="margin:0;">추가한 목록</h2>
+                            <span class="list-count" id="listCountBadge">0</span>
+                        </div>
+                        <ul class="union-list" id="unionList"></ul>
+                    </section>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script type="module">
+        import { CharacterService } from './CharacterService.js';
+
+        const service = new CharacterService();
+        let localMembers = service.getMembers();
+
+        //서비스에 직접 구독 신청
+        service.subscribe((updatedMembers) => {
+            console.log("중앙 데이터 변경 알림 수신 (구독자 방식)");
+            localMembers = updatedMembers; // 최신 데이터로 갈아끼우기
+            render(); // 화면 다시 그리기
+        });
+
+        function render() {
+            //서비스로부터 계산된 통계 데이터를 받아옴
+            const stats = service.getStats();
+            const info = getUnionGradeInfo(stats.totalLevel);
+
+            document.getElementById('unionNameDisplay').textContent = info.grade;
+            document.getElementById('totalLevel').textContent = stats.totalLevel.toLocaleString();
+            document.getElementById('memberCount').textContent = `${stats.count} / ${info.maxMembers}`;
+            document.getElementById('characterImageBox').src = info.image;
+            document.getElementById('listCountBadge').textContent = stats.count;
+
+            const listEl = document.getElementById('unionList');
+            listEl.innerHTML = '';
+
+            localMembers.forEach(member => {
+                const li = document.createElement('li');
+                li.className = 'union-item';
+                li.innerHTML = `
+                    <div class="item-left">
+                        <span class="item-name">[${member.server}] ${member.name}</span>
+                        <span class="item-job">${member.role}</span>
+                        <span class="item-grade">${calculateGrade(member.level)} 등급</span>
+                    </div>
+                    <div class="item-right">
+                        <span class="item-level">Lv. ${member.level}</span>
+                        <button class="delete-btn" style="margin-left:15px;">삭제</button>
+                    </div>
+                `;
+                //name을 기준으로 삭제 명령 
+                li.querySelector('.delete-btn').onclick = () => service.removeMember(member.name);
+                listEl.appendChild(li);
+            });
+        }
+
+        document.getElementById('addBtn').addEventListener('click', () => {
+            const name = document.getElementById('nameInput').value.trim();
+            const job = document.getElementById('jobInput').value.trim();
+            const level = document.getElementById('levelInput').value.trim();
+            const server = document.getElementById('serverInput').value.trim();
+
+            if (!name || !job || !level || !server) {
+                alert("모든 정보를 입력해 주세요!");
+                return;
+            }
+
+            if (service.addMember(name, level, job, server)) {
+                // 성공 시 입력창 초기화 (화면은 구독자 콜백에 의해 자동으로 그려짐)
+                document.getElementById('nameInput').value = '';
+                document.getElementById('jobInput').value = '';
+                document.getElementById('levelInput').value = '';
+                document.getElementById('serverInput').value = '';
+            }
+        });
+
+        function calculateGrade(level) {
+            if (level >= 250) return "SSS";
+            if (level >= 200) return "SS";
+            if (level >= 140) return "S";
+            if (level >= 100) return "A";
+            return "B";
+        }
+
+        function getUnionGradeInfo(total) {
+            const table = [
+                { minLevel: 12500, grade: "슈프림 유니온 5", maxMembers: 45, image: "images/슈프림5.jpg" },
+                { minLevel: 10000, grade: "그랜드 마스터 5", maxMembers: 40, image: "images/그마5.jpg" },
+                { minLevel: 8000, grade: "그랜드 마스터 1", maxMembers: 36, image: "images/그마1.jpg" },
+                { minLevel: 6000, grade: "마스터 유니온 2", maxMembers: 28, image: "images/마스터2.jpg" },
+                { minLevel: 3000, grade: "베테랑 유니온 1", maxMembers: 18, image: "images/베테랑1.jpg" },
+                { minLevel: 500, grade: "노비스 유니온 1", maxMembers: 9, image: "images/노비스1.jpg" }
+            ];
+            return table.find(i => total >= i.minLevel) || { grade: "응애 유니온", maxMembers: 9, image: "images/히순이.jpg" };
+        }
+
+        render();
+    </script>
+</body>
+
+</html>

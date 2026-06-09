@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <!-- 아번 시간에는 샘플을 통해서 아이디어를 만들어 봅시다-->
+     <h2>팩토리얼을 구해 봅시다</h2>
+     <input type="text" id="num" placeholder="숫자입력">
+     <button id="calBtn">계산</button>
+     <div id="display">출력</div>
+</body>
+</html>
+<script>
+    const input = document.getElementById('num');
+    const display = document.getElementById('display')
+    const btn = document.getElementById('calBtn');
+
+    btn.addEventListener('click',() => {
+        const num = parseInt(input.value);
+        console.log(num,typeof(num));
+        if (num > 0){
+            let result =1;
+            for(let i=1; i<=num; i++){
+                result *=i;
+                // alert(result);
+            };
+             display.textContent = result;
+        }else{
+            alert('0보다 커야합니다.')
+        }
+
+    });
+    // function factorial(num){
+    //     let a = num
+        
+    // }
+
+
+</script>

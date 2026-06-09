@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ko"> <!--문서를 작성한 언어를 표시
+    브라우저가 문서를 컴파일 할때 작성한 언어를 이해한다.-->
+<head>
+    <!-- 메타 데이터
+     실제데이터가 아닌 실제 데이터의 정보를 설명하는 데이터
+     실제데이터는 내가 어필하고싶은 데이터,
+     실제데이터는 <body><./body>
+     -->
+    <meta charset="UTF-8"> <!-- 작성한 문서의
+                    글자를 어떤방식으로 표현했나
+                    전문용어로 
+                    인코딩: 사람의 글자 -> 컴퓨터가이해하는 바이트
+                    디코딩: 바이트 -> 사람의 글자 
+                    euckr인 방식도 있다
+                    euckr은 한글 전용 (2바이트)
+                    utf-8은 국제 규격 (1-4바이트 이모지포함)
+                    -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>개발자가 알아야 할 html 공부</title>
+</head>
+<body>
+    <h1>
+        제목태그 입니다. h1
+    </h1>
+    <h6>
+        제목태그 입니다. h6
+    </h6>
+    <p>
+        저는 문단태그입니다
+    </p>
+    <p>
+        저도 문단태그입니다. 저는 라인혼자 다 차지 합니다
+    </p>
+    <span>
+        저도 문단 태그입니다.
+    </span>
+    <span>
+        저도 문단태그입니다. 저는 제 덩치 만큼만 차지하고 옆에
+        친구를 붙힐 수 있어요
+    </span>
+    <p>
+        전문용어로 정리할께요
+        문서의 한 줄을 모두다 차지 하는 것을 display: block이라고한다 <br>
+        태그의 영역만큼 가변으로 차지하는 것 display: inline<br>
+        block은 가로 길이와 세로 길이 지정이가능<br>
+        inline은 가로와 세로 길이를 지정이 불가능<br>
+        그래서 display: inline-block이라는 것이 있다.<br>
+        애는 가로와 세로의 길이를 지정하며, 필요한 만큼만 영역을<br>
+        차지하고 줄 바꿈이 없습니다. 가장많이 사용합니다. <br>
+        어제 구경한 diplay:flex는 자식을 배치하는 용도<br>
+
+    </p>
+    <h2>내가 공부해야하는 리스트</h2>
+    <ul>
+        <li>디비</li>
+        <li>자바</li>
+        <li>파이썬</li>
+        <li>html css js</li>
+    </ul>
+    <h3> 나에게 꼭 필요한 것들</h3>
+    <ol>
+        <li><a href="http://www.naver.com">잠</a></li>
+        <li><a href="gemini.html">공부</a></li>
+        <li>여행</li>
+    </ol>
+    <img src="a.png" alt="ai이미지">
+    <img src="https://s.pinimg.com/ct/core.js" alt="">
+</body>
+</html>
+<!--
+1.문서의 기본 구조를 이해 - 무조건 암기
+  html ~ /html > 
+  head ~ /head > meta, title
+  body ~ /body
+  
+2.가장많이 쓰는 태그
+ 가. 문단 : h, p, span
+ 나. 목록태그: ul, li or ol, li  
+ 다. 링크/이동 : a태그 href속성에 이동할 주소 페이지 중요
+ 라. 이미지 : img태그 속성으로 src는 경로 alt는 설명
+ -->

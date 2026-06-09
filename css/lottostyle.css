@@ -1,0 +1,129 @@
+/* 1. 기본 초기화 및 폰트 설정 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif;
+}
+
+body {
+    background-color: #f0f2f5;
+    color: #333;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 40px 20px;
+}
+
+/* 2. 헤더 스타일 */
+header h2 {
+    color: #204080;
+    font-size: 2.5rem;
+    margin-bottom: 30px;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+}
+
+/* 3. 레이아웃 컨테이너 */
+main {
+    width: 100%;
+    max-width: 600px;
+}
+
+section {
+    margin-bottom: 25px;
+}
+
+/* 4. 카드 공통 스타일 (현호님이 나눈 각 container들) */
+article {
+    background: #ffffff;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+    transition: transform 0.2s ease;
+}
+
+article:hover {
+    transform: translateY(-5px);
+}
+
+h4 {
+    color: #444;
+    font-size: 1.2rem;
+    margin-bottom: 15px;
+    border-left: 5px solid #204080;
+    padding-left: 10px;
+}
+
+/* 5. 규칙 설명 섹션 */
+#explain-section p {
+    font-size: 0.95rem;
+    color: #666;
+    line-height: 1.6;
+    margin-bottom: 8px;
+}
+
+/* 6. 입력 및 버튼 스타일 */
+input[type="text"] {
+    width: 100%;
+    padding: 12px;
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    margin: 15px 0;
+    font-size: 1rem;
+    outline: none;
+    transition: border-color 0.3s;
+}
+
+input[type="text"]:focus {
+    border-color: #204080;
+}
+
+button {
+    width: 100%;
+    padding: 12px;
+    background-color: #204080;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.3s, opacity 0.2s;
+}
+
+button:hover {
+    background-color: #152d5a;
+}
+
+button:active {
+    opacity: 0.8;
+}
+
+/* 7. 결과 출력창 스타일 */
+div[id$="-display"], 
+article div {
+    margin-top: 15px;
+    padding: 15px;
+    background-color: #f8f9fa;
+    border-radius: 8px;
+    min-height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    color: #204080;
+    border: 1px dashed #ccc;
+}
+
+/* 결과 섹션 특수 스타일 */
+#lotto-result h3 {
+    margin-top: 15px;
+    text-align: center;
+    font-size: 1.5rem;
+}
+
+hr {
+    margin: 20px 0;
+    border: 0;
+    border-top: 1px solid #eee;
+}

@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/lottostyle.css">
+    <title>LottoGame</title>
+</head>
+
+<body>
+    <header>
+        <h2>로또6/45</h2>
+    </header>
+    <main>
+        <section id="explain-section">
+            <article class="explain-container">
+                <h4>로또규칙</h4>
+                <p>1~45개의 숫자 중 6개 선택(자동,수동 가능)</p>
+                <h4>당첨기준</h4>
+                <p>1등:6개일치 </p>
+                <p>2등:5개번호 +보너스 번호 일치</p>
+                <p>3등:5개 번호 일치 </p>
+                <p>4등:4개 번호 일치(5만원) </p>
+                <p>5등:3개번호일치(5천원)</p>
+            </article>
+        </section>
+        <section id="drawing-section">
+            <article class="drawing-container" id="lotto-self">
+                <h4>로도수동추첨</h4>
+                <p>1~45까지 6개숫자 입력 ","로 구분해주세요!</p>
+                <input type="text">
+                <button>추첨하기</button>
+                <div></div>
+            </article>
+            <article class="drawing-container" id="lotto-auto">
+                <h4>로또자동추첨</h4>
+                <p>추첨버튼을 눌러주세요 자동으로추첨됩니다!</p>
+                <div></div>
+                <button>추첨하기</button>
+            </article>
+        </section>
+        <section id="result-section">
+            <article class="result-container" id="lotto-result">
+                <h4>추첨결과</h4>
+                <p>결과확인버튼을 눌러주세요</p>
+                <button>결과확인
+                </button>
+                <div></div>
+            </article>
+
+        </section>
+    </main>
+</body>
+<script>
+    let userLotto = [];
+    const winningNumber = [];
+    const selfBtn = document.querySelector('#lotto-self button')
+    const autoBtn = document.querySelector('#lotto-auto button')
+    const resultBtn = document.querySelector('#lotto-result button')
+
+    function random(array){
+        let num = Math.floor(Math.random()*45)+1;
+        if(!array.includes(num)){
+            return array.push(num);
+        }
+    }
+
+    while (winningNumber.length < 7) {
+            random(winningNumber);
+    }
+    console.log("당첨번호",winningNumber); //정답보기랭크확인용
+    const mainNumbers = winningNumber.slice(0, 6); // object
+    // console.log(mainNumbers,typeof(mainNumbers)); 
+    const bonusNumber = winningNumber[6]; //number
+    // console.log(bonusNumber,typeof(bonusNumber));
+
+    selfBtn.addEventListener('click', () => {
+        const userInput = document.querySelector('#lotto-self input').value;
+
+        // console.log(userInput);
+        // console.log(typeof userInput);
+        let userNumbers = userInput.split(',').map(num => Number(num.trim()))
+            .filter(num => !isNaN(num) && num >= 1 && num <= 45);
+        // console.log(userNumbers,typeof(userNumbers));
+        const finalLotto = [];
+
+        userNumbers.forEach(num => {
+            if (!finalLotto.includes(num) && finalLotto.length < 6) {
+                finalLotto.push(num);
+            }
+        });
+        // console.log(finalLotto);
+        while (finalLotto.length < 6) {
+            random(finalLotto);
+        }
+        // console.log(finalLotto);
+        userLotto = [...finalLotto]; //얕은복사
+        document.querySelector('#lotto-self div').textContent = `선택 번호: ${finalLotto.join(', ')}`;
+    });
+    autoBtn.addEventListener('click', () => {
+        let finalLotto = [];
+        while (finalLotto.length < 6) {
+            random(finalLotto);
+        }
+        // console.log(finalLotto);
+        userLotto = [...finalLotto]; //얕은복사
+        console.log(userLotto,typeof(userLotto));
+        document.querySelector('#lotto-auto div').textContent = `자동 번호:${finalLotto.join(', ')}`;
+        // const element = document.querySelector('.drawing-container'); 
+        // console.log(element,typeof(element)); 
+        // console.log(element.innerHTML); //textContent내용이 들어가진 않는다 저건그냥 String인듯하다.
+    });
+    resultBtn.addEventListener('click', () => {
+        //당첨확인
+        const matched = userLotto.filter(num => mainNumbers.includes(num));
+        // console.log(matched,typeof(matched));
+        const matchCount = matched.length; //object
+        const isBonusMatched = userLotto.includes(bonusNumber);
+        // console.log(isBonusMatched,typeof(isBonusMatched)); boolean
+
+        // 등수 계산
+        let rank = "";
+        if (matchCount === 6) rank = "1등";
+        else if (matchCount === 5 && isBonusMatched) rank = "2등";
+        else if (matchCount === 5) rank = "3등";
+        else if (matchCount === 4) rank = "4등 ";
+        else if (matchCount === 3) rank = "5등 ";
+        else rank = "다음 기회에... ";
+
+        // 화면에 결과 출력 (innerHtml방식은 xss주의할것)
+        const resultDiv = document.querySelector('#lotto-result div');
+        resultDiv.innerHTML = `
+        <hr>
+        <p>이번 주 당첨 번호: ${mainNumbers.join(', ')} + [보너스: ${bonusNumber}]</p>
+        <p>내 일치 개수:</strong> ${matchCount}개 ${isBonusMatched ? '(보너스 일치!)' : ''}</p>
+        <h3 style="color: red;">결과: ${rank}</h3>`;
+        // console.log(typeof(resultDiv),typeof(resultDiv.innerHTML)); object ,String
+    });
+
+</script>
+
+</html>

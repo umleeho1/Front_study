@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>ToDo 리스트</title>
+
+  <style>
+    body {
+      font-family: Arial;
+      display: flex;
+      justify-content: center;
+      margin-top: 50px;
+    }
+
+    .todo-container {
+      width: 300px;
+    }
+
+    input {
+      width: 70%;
+      padding: 10px;
+    }
+
+    button {
+      padding: 10px;
+      cursor: pointer;
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    li {
+      padding: 10px;
+      border-bottom: 1px solid #ddd;
+      display: flex;
+      justify-content: space-between;
+      cursor: pointer;
+    }
+
+    .done {
+      text-decoration: line-through;
+      color: gray;
+    }
+
+    .delete {
+      color: red;
+      cursor: pointer;
+    }
+  </style>
+
+  <script defer>
+    document.addEventListener("DOMContentLoaded", () => {
+
+      const input = document.getElementById("input");
+      const addBtn = document.getElementById("addBtn");
+      const list = document.getElementById("list");
+
+      // 🔥 핵심: 데이터 저장소
+      let todos = [];
+
+      // 🔹 화면 다시 그리기
+      function render() {
+        list.innerHTML = ""; // 초기화
+
+        todos.forEach((todo, index) => {
+          const li = document.createElement("li");
+
+          li.innerHTML = `
+            <span class="${todo.done ? 'done' : ''}">
+              ${todo.text}
+            </span>
+            <span class="delete">❌</span>
+          `;
+
+          // 완료 토글
+          li.addEventListener("click", (e) => {
+            if (e.target.classList.contains("delete")) return;
+            todos[index].done = !todos[index].done;
+            render();
+          });
+
+          // 삭제
+          li.querySelector(".delete").addEventListener("click", () => {
+            todos.splice(index, 1);
+            render();
+          });
+
+          list.appendChild(li);
+        });
+      }
+
+      // 🔹 추가
+      function addTodo() {
+        const text = input.value.trim();
+        if (text === "") return;
+
+        todos.push({
+          text: text,
+          done: false
+        });
+
+        input.value = "";
+        render();
+      }
+
+      addBtn.addEventListener("click", addTodo);
+
+      input.addEventListener("keypress", (e) => {
+        if (e.key === "Enter") addTodo();
+      });
+
+    });
+  </script>
+
+</head>
+
+<body>
+
+  <div class="todo-container">
+    <h2>ToDo 리스트</h2>
+
+    <input type="text" id="input" placeholder="할 일 입력">
+    <button id="addBtn">추가</button>
+
+    <ul id="list"></ul>
+  </div>
+
+</body>
+</html>

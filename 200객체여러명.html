@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    .nameInfo{
+        color: blue;
+    }
+</style>
+<body>
+    <input id="nameInput"  type="text">
+    <input id="ageInput" type="number">
+    <button id="createBtn">객체생성</button>
+    <div id="objDisplay">
+        <!-- <ul>
+            <li class="nameInfo">홍길동</li>
+            <li class="nameInfo">홍길동</li>
+            <li class="nameInfo">홍길동</li>
+        </ul> -->
+    </div>
+</body>
+</html>
+<script>
+const nameInput = document.getElementById('nameInput')
+const ageInput = document.getElementById('ageInput')
+const createBtn = document.getElementById('createBtn')
+const objDisplay = document.getElementById('objDisplay')
+
+
+let students = [] // 객체
+// 컨셉 변경 : 고객 여려명을 저장한다,
+// 중요한 점은 고객 한명은 객체 1개.
+createBtn.addEventListener('click' ,() => {
+    let nameIpt = nameInput.value;
+    let ageIpt = ageInput.value;
+    //중요 고객한명으 객체로 만들어서 배열에 추가
+    // 고객한명은 여기 블록에서만 인식하면 된다.
+    let student ={
+        name:nameIpt,
+        age: parseInt(ageIpt),
+        tel:'01853232365'
+    }
+    students.push(student)
+
+    render()
+})
+function render(){
+    //출력하고자 하는 대상은 배열
+    // objDisplay.textContent=`${students.name},${students.age}`
+    //생성형 안공자능은 테스트 코드를 알려주 않지만
+    // 개발자는 해 봐야 합니다.
+    // 어떻게 할지 모른다면 따라하기
+    // for(let i=0; i<students.length; i++){
+    //     console.log(students[i])
+    // }
+
+    //초기화
+     objDisplay.textContent = "";
+    //forEach는배열순회
+    //메서드 length,map,filter,forEach
+    //ul을 만든다
+    const createUl = document.createElement("ul")
+    students.forEach((value ,index) => {
+        const createLi = document.createElement("li")
+        //className은 클래스 1개만 적용 시킨다.
+        //createLi.className = "nameInfo"
+        //기존에 적용된클래스에서 추가한다.
+        createLi.classList.add("nameInfo")
+        createLi.textContent = `${value.name},${value.age}`
+        createUl.appendChild(createLi)
+        // objDisplay.textContent += `${value.name},${value.age}`
+        // console.log(index)
+        // console.log(value)
+        // console.log(value.name)
+        // console.log(value.age)
+    })
+    objDisplay.appendChild(createUl)
+}
+</script>   

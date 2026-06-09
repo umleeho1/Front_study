@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <!-- 컨셉은 입력된 데이터를 배열에 순서대로 누적 로또 수동..-->
+    <input id="arrInput" type="text" placeholder="숫자입력">
+    <button id="addBtn">배열추가</button>
+    <div id="arrOutput"></div>
+
+</body>
+</html>
+<script>
+    //의사코드... 유효성은 포함 안시켰다아직
+    //1. 숫자 한 개를 입력한다.
+    //2. 버튼을 클릭한다.
+    //3. 입력된 숫자를 배열에 추가한다.
+    //4. 배열을 출력한다.
+
+    //태그 객체를 가져온다.
+    const arrInput = document.getElementById('arrInput');
+    const addBtn = document.getElementById('addBtn')
+    const arrOutput = document.getElementById('arrOutput')
+
+    let numbers = []; //배열은 값이 여러개니 s를 붙힘
+    //책임: 값을 배열에 추가한다.
+    function addNumbers(value){
+        numbers.push(value)
+        // console.log(numbers)
+    }
+    //책임:화면에 배열의 정보를 모두 출력
+    function renderNumbers(){
+        arrOutput.textContent=`${numbers}`
+        arrOutput.textContent=`${numbers.join(', ')}, 길이 : ${numbers.length}`
+        //구분은 #으로해라..
+        // let dd='';
+        // for(let i=0; i<numbers.length; i++){
+        //     dd += numbers[i]+", "
+        // }
+    }
+    //클릭이벤트가 발생하면 함수로 이렇게 처리할 꺼야
+    //화살표함수(람다식) 으로 정의함
+    addBtn.addEventListener('click', () =>{
+        const num = Number(arrInput.value);
+        //배열에 값을 넣는 거슨? 배열 선언이 되있는 곳
+        // 전역,, 전역이라는 누구나 사용하게됨
+        // 내맘대로 아래코드처럼 바꾸면 안될까?
+        addNumbers(num)
+        //출력한다.. 기능을 빼야 하는가?
+        //재사용성은 아직 시나리오를 봤을때, 미지수
+        //그런데 출력하는 폼을 달라질 수도
+        //코드의 가독성 기준으로 따로 함수로 정의
+        renderNumbers();
+
+    })
+
+</script>

@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/todolist.css">
+    <title>ToDOList</title>
+
+</head>
+
+<body>
+    <header>
+        <h1>ToDOList</h1>
+    </header>
+    <main>
+        <section id="Input-Section">
+            <article id="TimeBar">
+                <input type="date">
+                <button id="addTimeBtn">시간추가</button>
+            </article>
+            <article id="ActivityBar">
+                <input type="text" placeholder="등록할 활동을 적어주세요">
+                <button id="addActivityBtn">활동추가</button>
+            </article>
+        </section>
+        <hr>
+        <section id="Display-Section">
+            <article id="ToDoList">
+                <h3>할 일</h3>
+            </article>
+            <article id="CompleteList">
+                <h3>완료된 활동</h3>
+            </article>
+        </section>
+        <footer><h3>제작자:엄현호</h3></footer>
+    </main>
+
+    <script>
+        //DOM로드시 
+        document.addEventListener("DOMContentLoaded", () => {
+            //요소 선택
+            const timeInput = document.querySelector("#TimeBar input");
+            const timeBtn = document.querySelector("#addTimeBtn");
+            const activityInput = document.querySelector("#ActivityBar input");
+            const activityBtn = document.querySelector("#addActivityBtn");
+            const toDOListDisplay = document.querySelector("#ToDoList");
+            const completeListDisplay = document.querySelector("#CompleteList");
+
+            // 데이터 관리
+            let todoItems = [];
+            let selectedTime = "";
+
+            //새로운 아이템 객체 생성 로직
+            //1.인자로 시간과 활동명을 받음
+            //2. ID:현재시간 TIME:받은시간 activity:활동명 isDone:체크박스상태 default(flase)로 리턴
+            function createTodoObject(time, activity) {
+                return {
+                    id: Date.now(),
+                    time: time,
+                    activity: activity,
+                    details: [], // 누적 추가를 위해 배열로 생성
+                    isDone: false
+                };
+            }
+
+            // 개별 리스트 아이템(DOM) 생성 로직
+            // 재사용성을 위해 item 객체를 인자로 받아 element를 반환함
+            //1.item객체를 인자를받음
+            //2.itemEl에 div라는 문서객체요소를 생성후 저장
+            //3-1checkbox에 input요소객체를 생성 type:checkbox checked:체크됬는지 item.isDone정보로저장
+            //3-2클릭시 체크박스의 저장값을 변경 랜더링함수다시호출
+            //4.item요소에 유저에게서받은 시간과 activity활동 명을 html <button>시간:활동명<button>형태로 요소생성 및 저장
+            //5.deleteBtn에 삭제버튼요소생성 <button>X</button>형태로 생성및 저장
+            //6.delete버튼요소 클릭시 todoItems배열 갱신 id:현재시간으로 저장되어있는 값이 아니면필터링해서 모은후 갱신
+            //7.모든생성요소들 appendchild로 자식으로 추가
+            //8.모든요소가 추가된 itemEl반환 나중에.appendChild로 이용
+            function createItemElement(item) {
+                const itemEl = document.createElement("div");
+
+                // 체크박스
+                const checkbox = document.createElement("input");
+                checkbox.type = "checkbox";
+                checkbox.checked = item.isDone;
+                checkbox.onclick = () => {
+                    item.isDone = !item.isDone;
+                    render();
+                };
+
+                // 시간:활동명 버튼 (버튼을 누를시 추가로input이생기고 추가활동을기입)
+                const linkBtn = document.createElement("button");
+                linkBtn.innerText = `${item.time} : ${item.activity}`;
+                linkBtn.onclick = () => {
+                    const existingInput = itemEl.querySelector(".detail-input");
+                    const existingBtn = itemEl.querySelector(".detail-add-btn");
+
+                    if (existingInput) {
+                        existingInput.remove();
+                        existingBtn.remove();
+                    } else {
+                        const detailInput = document.createElement("input");
+                        detailInput.type = "text";
+                        detailInput.placeholder = "상세내용입력";
+                        detailInput.classList.add("detail-input");
+
+                        const inputBtn = document.createElement("button");
+                        inputBtn.innerText = "추가하기";
+                        inputBtn.classList.add("detail-add-btn");
+
+                        // 상세 내용 추가 버튼 클릭 시 배열에 추가 로직
+                        inputBtn.onclick = () => {
+                            const val = detailInput.value.trim();
+                            if (val) {
+                                item.details.push(val); // 데이터 배열에 추가
+                                render(); // 화면 갱신
+                            }
+                        };
+
+                        itemEl.appendChild(detailInput);
+                        itemEl.appendChild(inputBtn);
+                    }
+                };
+
+                // 삭제 버튼 
+                const deleteBtn = document.createElement("button");
+                deleteBtn.innerText = "X";
+                deleteBtn.className = "delete-btn";
+                deleteBtn.onclick = () => {
+                    todoItems = todoItems.filter(t => t.id !== item.id);
+                    render();
+                };
+
+                // 7.모든생성요소들 appendchild로 자식으로 추가
+                itemEl.appendChild(checkbox);
+                itemEl.appendChild(linkBtn);
+                itemEl.appendChild(deleteBtn);
+
+                // 추가된 상세 내용들을 화면에 표시하는 루프
+                if (item.details.length > 0) {
+                    item.details.forEach(text => {
+                        const detailDiv = document.createElement("div");
+                        detailDiv.className = "detail-item";
+                        detailDiv.innerText = `${text}`;
+                        itemEl.appendChild(detailDiv);
+                    });
+                }
+
+                // 8.모든요소가 추가된 itemEl반환
+                return itemEl;
+            }
+
+            //시간버튼이벤트리스너
+            //1.클릭시 날짜값을 선택했는지 유효성확인
+            //2.날짜값을 선택했으면 selectedTime에 값을 date타입 저장하고 알람
+            timeBtn.addEventListener("click", () => {
+                if (!timeInput.value) return alert("날짜를 선택해주세요!");
+                selectedTime = timeInput.value;
+                alert(`${selectedTime}이 설정되었습니다.`);
+            });
+
+            // 활동 등록 로직 함수
+            //1.활동명을 입력했는지 확인
+            //2.안했을 경우 알람 창 출력
+            //3.사용자의 입력값 selectedTime,activityName을 todoItems배열에 push
+            //4.액티비티인풋의 값 초기화 랜더링함수호출
+            function handleAddActivity() {
+                const activityName = activityInput.value.trim();
+                if (!selectedTime) return alert("시간을 먼저 추가해주세요!");
+                if (!activityName) return alert("활동명을 입력해주세요!");
+
+                // 함수를 사용하여 객체 생성 및 배열 추가
+                todoItems.push(createTodoObject(selectedTime, activityName));
+
+                activityInput.value = "";
+                render();
+            }
+
+            //활동버튼 이벤트 리스너
+            activityBtn.addEventListener("click", handleAddActivity);
+
+            //활동명 엔터키 리스너
+            activityInput.addEventListener("keydown", (e) => {
+                if (e.key === "Enter") {
+                    handleAddActivity();
+                }
+            });
+
+            // 렌더링 함수
+            //1.itemEl에 createItemElement함수 호출하고 저장
+            //2.item 체크박스 상태에따라 appendChild를 두개의 display화면을 선택해 사용
+            function render() {
+                toDOListDisplay.innerHTML = "<h3>할 일</h3>"
+                completeListDisplay.innerHTML = "<h3>완료된 활동</h3>"
+                todoItems.forEach((item) => {
+                    const itemEl = createItemElement(item);
+
+                    if (item.isDone) {
+                        completeListDisplay.appendChild(itemEl);
+                    } else {
+                        toDOListDisplay.appendChild(itemEl);
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+
+</html>

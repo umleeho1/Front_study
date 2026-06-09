@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    .nameInfo{
+        color: blue;
+    }
+</style>
+<body>
+    <input id="nameInput"  type="text">
+    <input id="ageInput" type="number">
+    <button id="createBtn">객체생성</button>
+    <div id="objDisplay">
+
+    </div>
+</body>
+</html>
+<script>
+const nameInput = document.getElementById('nameInput')
+const ageInput = document.getElementById('ageInput')
+const createBtn = document.getElementById('createBtn')
+const objDisplay = document.getElementById('objDisplay')
+
+//클래스 가독성 소스이해도가 높아짐
+//this는 꼭써야한다
+//this를 안쓰면 저 변수는 클래스의 소유가 안됨
+class Student{
+    name="";
+    age = 0;
+    constructor(name,age){
+        this.name = name;
+        this.age = age;
+    }
+    getInfo(){
+        return `이름:${this.name}, 나이:${this.age}`;
+    }
+}
+let students = [] // 객체
+
+createBtn.addEventListener('click' ,() => {
+    let nameIpt = nameInput.value;
+    let ageIpt = ageInput.value;
+    const student = new Student(nameIpt,parseInt(ageIpt));
+    students.push(student)
+
+    render()
+})
+function render(){
+
+    //초기화
+     objDisplay.textContent = "";
+   
+    const createUl = document.createElement("ul")
+    students.forEach((value ,index) => {
+        const createLi = document.createElement("li")
+ 
+        createLi.classList.add("nameInfo")
+        createLi.textContent = `${value.name},${value.age}`
+        createUl.appendChild(createLi)
+
+    })
+    objDisplay.appendChild(createUl)
+}
+</script>   

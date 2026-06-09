@@ -1,0 +1,122 @@
+/* css/style.css */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: 'Pretendard', sans-serif;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    background-color: #f0f2f5;
+}
+
+header {
+    background: #fff;
+    padding: 20px;
+    text-align: center;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+/* HTML 구조에 맞게 main을 flex로 설정 */
+main {
+    display: flex;
+    flex: 1;
+    max-width: 1200px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+.sidebar {
+    width: 200px;
+    background: #fff;
+    border-right: 1px solid #ddd;
+    padding: 20px;
+}
+
+#menu-list { list-style: none; }
+#menu-list li {
+    padding: 15px;
+    margin-bottom: 10px;
+    cursor: pointer;
+    border-radius: 8px;
+    background: #f8f9fa;
+    transition: 0.3s;
+}
+#menu-list li.active {
+    background: #007bff;
+    color: #fff;
+}
+
+.content-view {
+    flex: 1;
+    padding: 30px;
+}
+
+#region-nav {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+}
+
+#region-nav button {
+    padding: 8px 16px;
+    border: 1px solid #007bff;
+    background: #fff;
+    color: #007bff;
+    border-radius: 20px;
+    cursor: pointer;
+}
+
+.info-display {
+    background: #fff;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+}
+
+footer {
+    background: #333;
+    color: #fff;
+    padding: 20px;
+    text-align: center;
+}
+/* 검색창 컨테이너 */
+.search-container {
+    margin-top: 15px;
+    display: flex;
+    justify-content: center;
+    gap: 5px;
+}
+
+#search-input {
+    width: 300px;
+    padding: 10px 15px;
+    border: 2px solid #007bff;
+    border-radius: 25px;
+    outline: none;
+}
+
+#search-btn {
+    background: #007bff;
+    border: none;
+    color: white;
+    padding: 10px 15px;
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+/* 검색 결과 사이의 구분선 */
+.search-divider {
+    margin: 40px 0;
+    border: 0;
+    border-top: 1px dashed #ccc;
+}
+
+.no-result {
+    text-align: center;
+    padding: 50px;
+    color: #999;
+    font-size: 1.2rem;
+}
+.fade-in { animation: fadeIn 0.5s ease; }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
