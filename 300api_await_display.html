@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SPA 인터랙티브 대시보드 with API</title>
+</head>
+<body>
+    <h2>API</h2>
+    <button id="getMovie"></button>
+    <div id="movieList"></div>
+</body>
+</html>
+<script>
+async function getData(){
+    try{
+        const response = await fetch('http://192.168.0.12:8080/getMovie') 
+        const data = await response.json();
+        //console.log(data)
+        //SPA 동작 중 UI반영
+        const container = document.getElementById('movieList')
+        // 명령문이 한 개일 때는 중괄호 생략이 가능
+        //data.forEach((movie)=>console.log(movie))
+        //data.forEach((movie)=>{console.log(movie)})
+        // 파라미터가 1개일때는 소괄호 생략이 가능
+        //data.forEach(movie=>{console.log(movie)})
+        //배열은 순회가 가능한 자료형입니다.
+        //그래서 자동으로 순회하면서 값으로 처리를 할 수 있어요
+        //그 처리는 대게 함수로 정의 합니다.
+        //아래 코드는 람다식입니다. 화살표 함수라고 하기도 하죠
+        //아래 코드를 data를 forEach로 돌려서 값과 번호가져옴(X)
+        //forEach를 돌렸네 순회하겠다는 이야기네
+        //뭘 순회하는건가 아 data. 구나. 얘는 자료형이 배열이네
+        //순회하면서 뭘 가져온다는 이야기지? 아 값과 번호가 필요하네
+        //뭐하려고? 콘솔에 찍으려고
+        //data.forEach((m,i)=>{console.log((i+1),m)})
+
+        //이제 뭐하나?
+        //서버로 부터 받은 데이터를 json으로 변화도 했으니 출력
+        data.forEach((value, index)=>{
+            //스코프 지정 변수명 대입연사자 = 해석을 ~~ (익숙)
+            //실무감각으로 틀만 보면 됩니다.
+            // div 태그 만들었네.. 그 태그 주소가  div 변수저장
+            const div = document.createElement('div');
+            //태그에 내용을 집어 넣어야지
+            //innerText, innerHtml, textContents, value
+            //태그와 같이 값을 입력할 예정 > innerHtml
+            div.innerHTML=`
+                <h2>${value.title}</h2>
+                <p>감독 : ${value.director}</p>
+                <p>${value.description}</p>
+                <hr>
+            `
+            //족보 형성해 주자. 누구의 자식으로 보낼까?
+            container.appendChild(div)
+        })
+    }catch (err){
+        alert('서버에 연결이 안됩니다. 전화주세요 112')
+        console.log(err)
+    }
+}
+getData();
+</script>

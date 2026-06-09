@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <input type="number" id="numInput1" placeholder="숫자입력">
+    <input type="number" id="numInput2" placeholder="숫자입력">
+    <button id="sumBtn">합계</button>
+    <div id="sumResultDisplay"></div>
+</body>
+
+</html>
+<script>
+
+    document.addEventListener('DOMContentLoaded', () => {
+
+
+        function add(num1,num2){
+            return num1+num2;
+        };
+        function subtract(num1,num2){
+            return num1-num2;
+        }
+        function multiply(num1,num2){
+            return num1*num2;
+        }
+        //빈칸을 체크할때 컨셉 어느 칸이 미입력 되었는지 까지 알림
+
+        //의사코드 디버깅 좋은코드 고민
+        //이거 답을 얻는것은 끊임이 없다. 경험
+        // 좋은코드 : 의미있는 변수명
+        // 예 sum의미는 모든 더한다.
+        //add는 추가한다.. 답은 사람들이 알아보면
+        //자신이 만든 코드를 다른사람이 본다.
+        //선언을 어디에 할 것인가? 선언은 한 번
+        //그런데 계속 새로 생성하는 선언은 다르다
+        // 함수를 할 때는 반복문을 작성 조건문을
+        // > 1가지 일만 정의한다. 단일책임..
+
+        // 의사코드 - 그리고 넣지않는다 문장 1개
+        // 1.html에서 numInput1 태그를 선택한다.
+        // 2.html에서 numInput2 태그를 선택한다.
+        // 3.html에서 sumBtn 태그를 선택한다.
+        // 4.html에서 sumResultDiv 태그를 선택한다.
+
+        //5. 1번과 2번 태그에서 값을 가져온다.
+        //6. 더하고, 뺴고 , 곱셈하여 각각의 변수에 저장한다.
+        //7. 결과를 sumResultDiv에 출력한다.
+
+        const numInput1 = document.getElementById('numInput1')
+        const numInput2 = document.getElementById('numInput2')
+        const sumBtn = document.getElementById('sumBtn')
+        const sumResultDiv = document.getElementById('sumResultDisplay')
+
+        function validateEmpty(value,name){
+            if(value ===''){
+                alert(`${name}이 빈칸입니다`)
+                return null;
+            }
+            value = Number(value);
+            if(isNaN(value)){
+                alert(`${value}는 유효하지 않습니다. ${name}는 숫자만 가능합니다`);
+                return null;
+            }
+            return  value;
+        }
+
+        sumBtn.addEventListener('click', () => {
+            //console.log('합계버튼 클릭 됨')
+            let num1 = validateEmpty(numInput1.value,'값1')
+            let num2 = validateEmpty(numInput2.value,'값2')
+            if(num1===null ||num2 === null){
+                return;
+            }
+
+            const sum = add(num1,num2);
+            const diff = subtract(num1,num2);
+            const prod = multiply(num1,num2)
+            sumResultDiv.textContent = `${sum}, ${diff}, ${prod}`
+        })
+
+    })
+</script>

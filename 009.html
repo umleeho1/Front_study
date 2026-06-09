@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h2>로또 번호 자동 생성기</h2>
+    <button id ="btn">로또번호생성</button>
+    <div id="result"></div>
+    <span>1</span>
+    <span>2</span>
+    <span>3</span>
+    <span>4</span>
+    <span>5</span>
+</body>
+</html>
+<script>
+    const btn = document.getElementById("btn");
+    const display = document.getElementById("result");
+    let lotto = [];
+    btn.addEventListener('click', () =>{
+        lotto = [];
+        for (let i=0; i<5; i++){
+            // +1하는 이유는 0부터 44까지 랜덤하게 출력 되니까 보정
+            let  num = Math.floor(Math.random()*45)+1;
+            lotto.push(num)
+        }
+        console.log(lotto);
+
+    
+        const r = document.getElementById("result")
+        r.innerText = lotto.join(', ');
+
+        const spanlist = document.getElementsByTagName("span");
+        //lotto 배열과 spanlist배열은 사이즈 같다
+        for (let i =0; i<spanlist.length; i++){
+            spanlist[i].innerText = lotto[i];
+        }
+    });
+    // 태그 선택하는 다른 방법
+    // 태그를 선택할때는 아이디, 클래스 ,태그네임으로 선택가능
+    // 중요한것은 리턴시 단일값이냐, 배열이냐
+    // const spanlist = document.getElementsByTagName("span");
+    // console.log(spanlist,typeof(spanlist));
+    // console.log(spanlist[0]);
+
+</script>

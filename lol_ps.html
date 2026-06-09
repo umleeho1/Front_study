@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    #header{
+        background-color: rgb(255, 0, 212);
+        color:  white;
+        padding-left: 20px;
+        padding-right: 30px;
+        padding-bottom: 10px;
+        padding-top: 10px;
+        font-size: large;
+        font: bold;
+    }
+    .info{
+        padding-top: 50px;
+        display: flex;
+        align-items: flex-start;
+        gap: 20px;
+        padding-left: 50px;
+    }
+    .info h2{
+        margin: 0;
+        font-size: 24px;
+    }
+    .info img{
+        width: 250px;
+        height: 280px;
+    }
+    .icon{
+        display: flex;
+        gap: 15px;
+        margin-top: 15px;
+        align-items: center;
+    }
+    .icon img{
+        width: 100px;
+        height: 100px;
+        cursor: pointer;
+        border-radius: 10px;
+        transition: transform 0.3s ease, filter 0.3s ease;
+        box-shadow: 0px 20px 10px rgba(106, 26, 211, 0.2);
+    }
+    .icon img:hover {
+        transform: translateY(-5px) scale(1.1);
+        filter: brightness(1.1);
+    }    
+    .self{
+        font-size: 36px;        
+        color: #333;
+        margin-bottom: 20px;
+        border-bottom: 3px solid #e91e63; 
+        padding-bottom: 10px;
+    }
+    .self h2{
+        font-size: 35px;
+    }
+    .self p{
+        font-size: 18px;
+    }
+    .project{
+        font-size: 36px;        
+        color: #333;
+        margin-bottom: 20px;
+        border-bottom: 3px solid #e91e63; 
+        padding-bottom: 10px;
+    }
+    .project h2{
+        font-size: 35px;
+    }
+    .project p{
+        font-size: 18px;
+    }
+    .stack{
+        display: flex-start;
+        font-size: 20px;        
+        color: #333;
+        margin-bottom: 20px;
+        padding-bottom: 10px;
+    }
+    .stack_img{
+        display: flex;
+        gap: 15px;
+        margin-top: 15px;
+        align-items: center;
+    }
+    .stack_img img{
+        width: 100px;
+        height: 100px;
+        border-radius: 10px;
+        box-shadow: 0px 20px 10px rgba(106, 26, 211, 0.2);
+    }
+    body{/*태그로 직접 선택. body태그는 한개만 있다*/
+        margin: 0;
+        padding: 0; /*body와 자식간의 여백*/
+        background-color: #f5f5f5;
+        font-family: Arial, sans-serif;
+    }
+</style>
+<body>
+    <div id="header">
+        자기소개페이지
+    </div>
+    <div class="info">
+        <img src="a.png">
+        <div>
+            <h2>이름:엄현호</h2>
+            <h2>나이:27살</h2>
+            <h2>졸업학교:단국대학교</h2>
+            <h2>현재소속:휴먼it교육</h2>
+            <h2>Phone: 010-0000-0000</h2>
+            <div class="icon">
+                <a href="https://mail.google.com/">
+                    <img src="gmail.PNG" alt="gamil">
+                </a>
+                <a href="https://www.notion.so/33596de0222180438364f61fec051b95?source=copy_link">
+                    <img src="notion.PNG" alt="notion">
+                </a>
+                <a href="https://drive.google.com/drive/folders/1isecXPQVP9xwV7x3RDAbrvHknqQrLpU7?usp=drive_link">
+                    <img src="drive.PNG" alt="drive">
+                </a>
+                <a href="https://github.com/umleeho1">
+                    <img src="github.PNG" alt="github">
+                </a>
+            </div>
+        </div>
+    </div>
+    <div class="self">
+        <h2>자기소개서</h2>
+        <p>해외 봉사 휴먼it학원 토익 잘할수 있다.</p>
+    </div>
+    <div class="project">
+        <h2>프로젝트</h2>
+        <p>백엔드 개발자로서 진행한 끝말잇기 게임</p>
+    </div>
+    <div class="stack">
+        <h2>사용한 도구</h2>
+        <div class="stack_img">
+            <img src="aws.PNG" alt="aws">
+            <img src="sam.PNG" alt="우리말샘">
+        </div>
+    </div>
+</body>
+</html>

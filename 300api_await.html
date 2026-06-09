@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SPA 인터랙티브 대시보드 with API</title>
+</head>
+<body>
+    <h2>API</h2>
+    <button id="getMovie"></button>
+    <div id="movieList"></div>
+</body>
+</html>
+<script>
+//프로마이스 방식이 아닌 async wait방식 코드
+//컨셉은 동일 request: fetch, method: get,url:
+//          response: 리스트로된 json받았다
+//                  let saveData = resposne.json();
+// 결정의 기준은 시키는대로 자율이 주어진다면 코드의 가독성
+// async :프로마이스로 동작시킬거야 .. 이전 작업이 진행 되면 다음
+async function getData() {
+    //예외처리가 없어도 코드 동작은 되나. 실무에서는 필수
+    try{
+        const response = await fetch("http://192.168.0.12:8080/getMovie")
+        const data =await response.json();
+        console.log(data)
+    }catch(err){
+        alert('서버에 연결이 안됩니다. 전화주세요 나다')
+        console.log(err)
+    }
+}
+getData();
+</script>

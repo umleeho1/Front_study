@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <input type="number" id="numInput1" placeholder="숫자입력">
+    <input type="number" id="numInput2" placeholder="숫자입력">
+    <button id="sumBtn">합계</button>
+    <div id="sumResultDisplay"></div>
+</body>
+
+</html>
+<script>
+
+    document.addEventListener('DOMContentLoaded', () => {
+
+
+        function add(num1,num2){
+            return num1+num2;
+        };
+        //함수표현식 정의 호이스팅.. 재사용이가능
+        const subtract = function(num1,num2){
+            return num1-num2;
+        }
+
+        //화살표함수
+
+        const multiply = (num1,num2) => num1*num2;
+
+
+        //의사코드 디버깅 좋은코드 고민
+        //이거 답을 얻는것은 끊임이 없다. 경험
+        // 좋은코드 : 의미있는 변수명
+        // 예 sum의미는 모든 더한다.
+        //add는 추가한다.. 답은 사람들이 알아보면
+        //자신이 만든 코드를 다른사람이 본다.
+        //선언을 어디에 할 것인가? 선언은 한 번
+        //그런데 계속 새로 생성하는 선언은 다르다
+        // 함수를 할 때는 반복문을 작성 조건문을
+        // > 1가지 일만 정의한다. 단일책임..
+
+        // 의사코드 - 그리고 넣지않는다 문장 1개
+        // 1.html에서 numInput1 태그를 선택한다.
+        // 2.html에서 numInput2 태그를 선택한다.
+        // 3.html에서 sumBtn 태그를 선택한다.
+        // 4.html에서 sumResultDiv 태그를 선택한다.
+
+        //5. 1번과 2번 태그에서 값을 가져온다.
+        //6. 더하고, 뺴고 , 곱셈하여 각각의 변수에 저장한다.
+        //7. 결과를 sumResultDiv에 출력한다.
+
+        const numInput1 = document.getElementById('numInput1')
+        const numInput2 = document.getElementById('numInput2')
+        const sumBtn = document.getElementById('sumBtn')
+        const sumResultDiv = document.getElementById('sumResultDisplay')
+
+        //실무에서나.. 실력향상을 위해서.
+        //실력향상은 코드암기, 의사코드가 정확하게 코딩 되는가?
+        // //디버깅//
+        // console.log(numInput1)
+        // console.log(numInput2)
+        // console.log(sumBtn)
+        // console.log(sumResultDiv)
+        sumBtn.addEventListener('click', () => {
+            //console.log('합계버튼 클릭 됨')
+            let num1 = numInput1.value
+            let num2 = numInput2.value
+            //console.log(typeof(num1)) //string
+            //실무적으로 접근한다면 입력된 데이터가 유효성이 있는가?
+            //어떤 유효성일까 정리를 해 볼까요?
+            //빈칸이면 안된다.
+            if (num1 == '') {
+                alert('값1이 빈칸입니다')
+                return;
+            }
+            if (num1 == '') {
+                alert('값1이 빈칸입니다')
+                return;
+            }
+            //문자 10과 숫자 10은 ==하면 참이 나온다 ====거짓
+            if(typeof num1 ==='string'){
+                num1 = parseInt(num1)
+            }
+            
+            if(typeof num2 === 'string'){
+                num2 = parseInt(num2)
+            }
+            const sum = add(num1,num2);
+            const diff = subtract(num1,num2);
+            const prod = multiply(num1,num2)
+            sumResultDiv.textContent = `${sum}, ${diff}, ${prod}`
+        })
+
+    })
+</script>

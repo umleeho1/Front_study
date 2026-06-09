@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>HutubeGame</title>
+    <style>
+        /* body설정*/
+        body { 
+            margin: 0; 
+            background-color: #e0e0e0; 
+        }
+        
+        /* 헤더 */
+        header {
+            display: flex;
+            align-items: center;
+            padding: 10px 20px;
+            background-color: white;
+        }
+        .logo img{ 
+            width: 140px;
+            height: 80px;
+            cursor: pointer;
+        }
+
+        /* 검색창 */
+        .search-area {
+            display: flex;
+            align-items: center;
+            margin-left: 200px; 
+        }
+
+        .search-area input {
+            width: 450px;
+            height: 20px;
+            border-radius: 20px 0px 0px 20px; 
+            padding: 8px 20px;  
+            border: 1px solid #ccc;
+            border-right: none; 
+            outline: none;
+        }
+
+        /* 돋보기 버튼 */
+        .search-btn {
+            background-color: #f8f8f8;
+            border: 1px solid #ccc;
+            border-radius: 0px 10px 10px 0px; 
+            padding: 5px 15px;
+            cursor: pointer;
+            height: 37px; 
+        }
+
+        .search-btn img {
+            width: 40px; 
+            height: 30px;
+        }
+
+        /* 마이크 이미지*/
+        #mic {
+            margin-left: 15px; 
+            cursor: pointer;
+            width: 35px; 
+            height: 40px;
+            border-radius: 20px;
+            margin-left: 30px;
+        }
+
+        .upload {
+            margin-left: 15px;
+            font-size: 20px;
+            border-radius: 15px;
+            cursor: pointer;
+            margin-left: 100px;
+        }
+        .upload a{
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /*네비게이션 */
+        nav {
+            width: 100%;
+            display: inline-block;
+            background-color: white;
+            padding: 15px;
+            text-align: center;
+            margin-bottom: 10px;
+            /*border: 1px solid black; */
+        }
+        nav a{
+            background-color: #ccc;
+            margin: 10px;
+            padding-left: 10px;
+            padding-right: 10px;
+            padding-bottom: 5px;
+            font-size: 17px;
+            border-radius: 8px;
+            cursor: pointer;
+            text-decoration: none;
+            color: inherit;
+        }
+        /* 메인 영역 */
+        main { 
+            padding: 20px; 
+        }
+        section{ 
+            background-color: white; 
+            padding: 10px; 
+            margin-bottom: 10px; 
+            display: flex; 
+            gap: 15px; 
+            justify-content: center; 
+        }
+
+        /* 영상  */
+        .video {
+            background-color: white;
+            border-radius: 20px;
+            padding: 15px;
+            text-align: center;
+            flex: 1; 
+        }
+        .thumbnail img{ 
+            height: 200px; 
+            margin: 10px 0px; 
+            border-radius: 10px; 
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .thumbnail img:hover{
+            transform: translateY(-5px); 
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
+        }
+
+        /* 쇼츠 라벨 */
+        .shorts-label { 
+            background-color: transparent; 
+            padding: 10px 0; 
+            margin-bottom: 10px;
+        }
+        .shorts-label h4{
+            margin: 0;
+            font-size: 24px;
+            font-weight: bold;
+        }
+        
+        /* 쇼츠  */
+        .shorts { 
+            flex: 1; 
+            max-width: 200px;
+            height: 200px; 
+        }
+        .shorts .thumbnail { 
+            height: 200px; 
+            max-width: 180px;
+        }
+        .shorts img{
+            width: 160px;
+            margin: 5px;
+            height: 220px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .shorts img:hover{
+            transform: translateY(-5px); 
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
+        }
+        .shorts a{
+            text-decoration: none;
+            color: inherit;
+        }
+        footer{
+            background-color: black;
+            color: white;
+            text-align: center;
+            height: 30px;
+            font-size: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">
+            <a href="http://127.0.0.1:5500/hutube.html">
+                <img src="img/hutube.png" alt="휴튜브로고이미지">
+            </a>
+        </div>
+        
+        <div class="search-area">
+            <input type="text" name="검색" placeholder="검색">
+            <button class="search-btn">
+                <img src="img/돋보기.PNG" alt="검색용돋보기사진">
+            </button>
+        </div>
+
+        <div class="btn-group">
+            <img id="mic" src="img/마이크이미지.PNG" alt="음성검색용사진">
+            <button class="upload">
+                <a href="http://127.0.0.1:5500/upload.html">
+                    <span> +업로드</span>
+                </a>
+            </button>
+        </div>
+    </header>
+
+    <nav>
+        <a href="http://127.0.0.1:5500/hutube.html">전체</a>
+        <a href="http://127.0.0.1:5500/hutubegame.html">게임</a>
+        <a href="#">음악</a>
+        <a href="#">뉴스</a>
+        <a href="#">믹스</a>
+        <a href="#">라이브</a>
+        <a href="#">만화 영화</a>
+        <a href="#">액션 어드벤처 게임</a>
+        <a href="#">요리</a>
+        <a href="#">최근에 업로드된 동영상</a>
+        <a href="#">감상한 동영상</a>
+        
+    </nav>
+
+    <main>
+        <section class="video-section">
+            <div class="video">
+                <div class="thumbnail">
+                    <a href="https://www.youtube.com/watch?v=EIgasGSIF4M">
+                    <img src="img/gamevideo0.PNG" alt="섬네일1이미지">
+                    </a>
+                </div>
+                <div>
+                    <h4>완전히 뒤바뀐 래더 패치 직접 한번 해보겠습니다</h4>
+                </div>
+            </div>
+            <div class="video">
+                <div class="thumbnail">
+                    <a href="https://www.youtube.com/watch?v=E53Zd9oE4eU">
+                        <img src="img/gamevideo2.PNG" alt="섬네일2번째이미지">
+                    </a>
+                </div>
+                <div>
+                    <h4>아,맞다 이 사람 랭커출신이었지;;</h4>
+                </div>
+            </div>
+            <div class="video">
+                <div class="thumbnail">
+                    <a href="https://www.youtube.com/watch?v=aWbf8lnHBRk">
+                        <img src="img/섬네일3.PNG" alt="섬네일">
+                    </a>
+                </div>
+                <div>
+                    <h4>정점vs정점 천상계의 숨막히는 수싸움</h4>
+                </div>
+            </div>
+        </section>
+
+        <div class="shorts-label">
+            <h4>인기 실시간 게임</h4>
+        </div>
+        <section class="shorts-section">
+            <div class="shorts">
+                <a href="https://www.youtube.com/channel/UC_vVy4OI86F0amXqFN_zTMg/live">
+                    <div class="thumbnail">
+                        <img src="img/game0.PNG" alt="game화면0">
+                    </div>
+                    <h4>가레나 프리 파이어</h4>
+                </a>
+            </div>
+            <div class="shorts">
+                <a href="https://www.youtube.com/channel/UCrtQ1AVILB5tegr01jWKpgQ/live">
+                    <div class="thumbnail">
+                        <img src="img/game1.PNG" alt="game화면1">
+                    </div>
+                    <h4>Arena Breakout:Infinite</h4>
+                </a>
+            </div>
+            <div class="shorts">
+                <a href="https://www.youtube.com/channel/UCO_8hF-oulap_6lXy0oXLjg/live">
+                    <div class="thumbnail">
+                        <img src="img/game2.PNG" alt="game화면2">
+                    </div>
+                    <h4>로블록스</h4>
+                </a>
+            </div>
+            <div class="shorts">
+                <a href="https://www.youtube.com/channel/UCiMRGE8Sc6oxIGuu_JxFoHg/live">
+                    <div class="thumbnail">
+                        <img src="img/game3.PNG" alt="game3">
+                    </div>
+                    <h4>발로란트</h4>
+                </a>
+            </div>
+            <div class="shorts">
+                <a href="https://www.youtube.com/shorts/HtQbYY-ihdo">
+                    <div class="thumbnail">
+                        <img src="img/game4.PNG" alt="game4">
+                    </div>
+                    <h4>포트나이트</h4>
+                </a>
+            </div>
+        </section>
+    </main>
+    <footer>
+        <h5>2026년 04-03 humanit 엄현호</h5>
+    </footer>
+</body>
+</html>

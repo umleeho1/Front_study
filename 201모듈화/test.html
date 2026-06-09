@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <h1> 영화 관리 서비스</h1>
+    <div id="movieForm">
+        <input type="text" id="titleInput">
+        <input type="text" id="actorInput">
+        <button id="addBtn">영화추가</button>
+    </div>
+    <div id="preview" style="margin: 10px 0; color: blue; font-weight: bold;">
+        영화 제목: (입력 중...), 배우: (입력 중...)
+    </div>
+    <div id="movieList">영화목록이 표시됩니다.</div>
+</body>
+
+</html>
+<script type="module">
+    import { MovieService } from './MovieService.js';
+    const movieService = new MovieService();
+
+    // [중앙 관리 데이터] : 리액트의 useState(title, actor) 역할
+    let currentTitle = "";
+    let currentActor = "";
+
+    function render() {
+        const movieList = document.getElementById('movieList');
+        const preview = document.getElementById('preview'); // 미리보기 엘리먼트 가져오기
+
+        // 1. [핵심] 실시간 입력값 화면에 바로 꽂아넣기
+        preview.innerText = `영화 제목: ${currentTitle || "(입력 중...)"}, 배우: ${currentActor || "(입력 중...)"}`;
+
+        // 2. 기존 목록 초기화 및 렌더링
+        movieList.innerHTML = '';
+        const temp = movieService.getMovie();
+
+        temp.forEach((movie, index) => {
+            const itemDiv = document.createElement('div');
+            itemDiv.innerHTML = `
+                <h3>${movie.title}</h3>
+                <p><strong>배우:</strong> ${movie.actor}</p>
+                <button>삭제</button>`;
+
+            itemDiv.querySelector('button').addEventListener('click', () => {
+                movieService.removeMovie(index);
+                render();
+            });
+            movieList.append(itemDiv);
+        });
+    }
+
+    // [실시간 감지 로직] : oninput 이벤트 사용
+    document.getElementById('titleInput').addEventListener('input', (e) => {
+        currentTitle = e.target.value.trim(); // 입력 즉시 변수에 저장
+        render(); // 필요하다면 입력 시마다 화면 갱신 (리액트 방식)
+    });
+
+    document.getElementById('actorInput').addEventListener('input', (e) => {
+        currentActor = e.target.value.trim(); // 입력 즉시 변수에 저장
+        render();
+    });
+
+    // [추가 버튼 로직] : 이미 저장된 변수를 사용
+    document.getElementById('addBtn').addEventListener('click', () => {
+        if (currentTitle == '' || currentActor == '') {
+            alert('제목과 배우를 모두 입력해 주세요');
+            return;
+        }
+
+        // DOM에서 긁어오는게 아니라, 이미 추적 완료된 변수값을 사용함
+        movieService.addMovie(currentTitle, currentActor);
+
+        // 추가 후 변수 및 입력창 초기화
+        currentTitle = "";
+        currentActor = "";
+        document.getElementById('titleInput').value = '';
+        document.getElementById('actorInput').value = '';
+
+        render();
+    });
+</script>

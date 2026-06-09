@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<!--css html문서에 디자인 적용
+작성하는 방법은 선택자(태그를 선택, 태그를 다른말로 엘리먼트)로
+선턱하고 스타일을 지정
+스타일이 진짜 많은데.. 개발자가 알아야 할 것만 알짜배기-->
+<style>
+    /*태그로 헤더를 선택한다.*/
+    header, nav, main, section, article, footer{
+       /* border:1px dotted red;*/
+        padding: 10px; /*자기와 자식간의 여백*/
+    }
+    header{
+        font-style: bold;
+        color: aliceblue;
+        background-color: black;
+        text-align: center; /*안 먹힐 때도 있다 
+                                그래서 flex를 많이 사용함*/
+    }
+    header:hover{
+        color: aqua;
+    }
+    body{
+        width: 1024px; 
+        /*border: 1px solid;*/
+        margin: 1px; /*자기와 부모의 여백 */
+        margin-left: 10px;
+       /* border-color: red;*/
+        /*background-color: rgb(221, 220, 220);*/
+    }
+    nav{
+        /*background-color: wheat;*/
+        font-size: 12px;
+        border-bottom: 1px solid #ddd;
+    }
+    /*a로 선택하면 문서의 모든 a 태그를 선택 
+    우리가 원하는 것은 nav자식의 a*/
+        
+    nav a{ /*display모드에 따른 설정법*/
+        display:inline-block;
+        text-align: center;
+        color: black;
+        width: 50px;
+        /*background-color: blue;*/
+        text-decoration: none;
+    }
+    nav a:hover{
+        display: inline-block;
+        color: blue;
+        background-color: rgb(87, 108, 226);
+    }
+    #main_section{
+        flex:3;
+        /*background-color: aquamarine;*/
+    }
+    aside{
+        flex:1;
+        background-color: bisque;
+        width:20%;
+        height: 350px;
+    }
+    main{
+        flex-direction: row-reverse;
+        display: flex;
+    }
+    .art{
+        background-color: #ddd;
+        padding: 20px;
+        border-radius: 12px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+        margin-bottom: 20px;
+    }
+    .art:hover{
+        transform: translateY(-5px);
+        transition: 0.3s;
+    }
+    .art h4{
+        color: #333;
+    }
+    .fontsize{ /*이클래스는 폰트를 파란색으로 변경*/
+        color: blue; 
+    }
+    aside{
+        background-color: white;
+        margin-top: 10px;
+        padding: 20px;
+        border-radius: 12px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+        height: fit-content; /*aside 자식들의 크기에 따라서 자동맞춤*/
+    }
+    input{
+        width: 88%;
+        padding: 10px;
+        margin: 10px;
+        border-radius:  8px;
+    }
+    button{
+        width: 100%;
+        padding: 10px;
+        border: none;
+        border-radius: 8px;
+        background-color: #4f45e5;
+        color: white;
+        font-weight: bold;
+        cursor: pointer;
+        margin-bottom: 10px;
+    }
+    button:hover{
+        background: #4338ca;
+    }
+    footer{
+
+    }
+</style>
+<body>
+    <!--암기할것: 레이아웃, 자식, 부모.자손 들의 관계
+    구조태그는: div header section article nav footer
+    div를 제외하고는 시맨틱 태그 라고 합니다.
+    div는 구조태그를 기능이 있지만 의미는 업습니다.
+    시맨틱태그는 기능과 함께 의미가 있습니다.
+    예를 들어 nav는 여기는 메뉴라는 의미의 기능이 있는 곳
+    화면을 만드는 것보다 중요한 것은 문서를 통해
+    개발자간의 소통이 되어야 합니다. 시맨트 태그의 이유죠
+    이런 이점은 코드의 가독성이 좋아지고 협업시 의미가
+    전달이 된다는 것입니다.
+    검색엔진에서 태그를 보고 의미를 이해할 수 있으므로 구글이
+    문서의 구조를 이해할 수 있습니다. 
+    그리고 장애인 안내 같은 기능에서 활요이 될 수 있습니다.
+    음성으로 문서를 안내한다면 nav를 읽으면서
+    장애인에게 메뉴화면입니다라고 음성 안내를 할 수도 있다.
+    시맨트 태그는 코드가독성, 검색엔진, 장앤등 접근성에
+    활용도를 높힐 수 있습니다.
+    
+    header는 문서의 맨 위를 이야기하며 회사나 문서에서의
+    이름과 특징들을 암축해서 어필합니다.
+    nav는 문서에서 탐색 할 수있는 메뉴를 정의합니다
+    section은 사진첩, 최신인기들 등처럼 큰 덩어리로 표현하고 
+    싶은 영역으로 여러개의 section을 사용합니다.
+    article은 섹션안에 독립된 콘텐츠, 사진1개 게시글 1개
+    footer는 개발자의 정보, 회사의 정보 등을 작성합니다.
+    
+    실력의 차이는
+    문서의 구조를 정의할때.. 어떤 주제의 문서를 만들까?
+    문서의 이름과 어필하고자 하는 내용은 어떤 시맨틱 태그가 좋을까?
+    문서에서 내가 보여 주고 싶은 콘테츠는 무엇인가?
+    어떤 시맨틱 태그를 사용할까?
+    이런고민에서 시작됩니다.-->
+    <!--상단-->
+    <header>
+        <h4>다잡아. 나에게 꽝은 없다. 만쿨만 있을 뿐</h4>
+    </header>
+    <!--메뉴-->
+    <nav>
+        <a href="#">홈으로</a>
+        <a href="#">서해</a>
+        <a href="#">남해</a>
+        <a href="#">동해</a>
+        <a href="#">섬</a>
+        <a href="#">어류도감</a>
+    </nav>
+    <!--본문-->
+    <main>
+        <!--조황정보와 랭킹 컨텐츠-->
+        <section id="main_section">
+            <!--조황정보 하나-->
+            <article class="art fontsize">
+
+                <h4>최신조황정보</h4>
+                <ol>
+                    <li>감성돔이 나오기 시작</li>
+                    <li>서해는 간재미 만쿨</li>
+                </ol>
+            </article>
+            <article class="art">
+            <!--랭킹 하나-->
+                <h4> 랭킹보기</h4>
+                <ol>
+                    <li>엄현호는 장어100센치</li>
+                    <li>김티처님 장어 85센치</li>
+                </ol>
+            </article>    
+        </section>
+        <aside><h3>로그인</h3>
+            <input type="text" placeholder="아이디">
+            <input type="password" placeholder="비밀번호">    
+            <button>로그인</button>        
+            <button>회원가입</button>
+        </aside>
+    </main>
+    <footer class="fontsize">
+        <span>나다</span>
+    </footer>
+
+
+</body>
+</html>

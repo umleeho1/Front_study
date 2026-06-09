@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LottoGame - Backend Junior Style</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 30px;
+            line-height: 1.6;
+        }
+
+        section {
+            margin-bottom: 24px;
+            padding: 16px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+        }
+
+        input {
+            width: 360px;
+            padding: 8px;
+        }
+
+        button {
+            margin-top: 8px;
+            margin-right: 8px;
+            padding: 8px 12px;
+            cursor: pointer;
+        }
+
+        .message {
+            margin-top: 10px;
+            font-weight: bold;
+        }
+
+        .error {
+            color: red;
+        }
+
+        .success {
+            color: green;
+        }
+
+        .result-box {
+            margin-top: 12px;
+            padding-top: 12px;
+            border-top: 1px solid #ccc;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h2>로또 6/45</h2>
+    </header>
+
+    <main>
+        <section>
+            <h3>게임 설명</h3>
+            <p>1부터 45까지 숫자 중 6개를 선택합니다.</p>
+            <p>1등: 6개 일치 / 2등: 5개 + 보너스 / 3등: 5개 / 4등: 4개 / 5등: 3개</p>
+        </section>
+
+        <section>
+            <h3>수동 번호 입력</h3>
+            <p>예: 1, 7, 13, 21, 33, 45</p>
+            <input type="text" id="manual-input" placeholder="숫자 6개를 쉼표로 구분해서 입력" />
+            <br />
+            <button id="manual-button">수동 번호 확정</button>
+            <div id="manual-message" class="message"></div>
+        </section>
+
+        <section>
+            <h3>자동 번호 생성</h3>
+            <button id="auto-button">자동 번호 생성</button>
+            <div id="auto-message" class="message"></div>
+        </section>
+
+        <section>
+            <h3>결과 확인</h3>
+            <button id="result-button">결과 확인</button>
+            <div id="result-message" class="result-box"></div>
+        </section>
+    </main>
+
+    <script>
+        class LottoNumberValidator {
+            static validate(numbers) {
+                if (!Array.isArray(numbers)) {
+                    throw new Error("번호는 배열 형태여야 합니다.");
+                }
+
+                if (numbers.length !== 6) {
+                    throw new Error("로또 번호는 정확히 6개여야 합니다.");
+                }
+
+                for (const number of numbers) {
+                    if (!Number.isInteger(number)) {
+                        throw new Error("모든 번호는 정수여야 합니다.");
+                    }
+
+                    if (number < 1 || number > 45) {
+                        throw new Error("로또 번호는 1부터 45 사이여야 합니다.");
+                    }
+                }
+
+                const uniqueCount = new Set(numbers).size;
+                if (uniqueCount !== 6) {
+                    throw new Error("중복되지 않은 번호 6개를 입력해야 합니다.");
+                }
+            }
+        }
+
+        class LottoParser {
+            static parseManualInput(inputValue) {
+                const parsedNumbers = inputValue
+                    .split(",")
+                    .map(value => value.trim())
+                    .filter(value => value !== "")
+                    .map(value => Number(value));
+
+                LottoNumberValidator.validate(parsedNumbers);
+                return parsedNumbers.sort((a, b) => a - b);
+            }
+        }
+
+        class LottoMachine {
+            generateNumbers(count = 6, min = 1, max = 45) {
+                const numbers = new Set();
+
+                while (numbers.size < count) {
+                    const randomNumber = Math.floor(Math.random() * (max - min + 1)) + min;
+                    numbers.add(randomNumber);
+                }
+
+                return [...numbers].sort((a, b) => a - b);
+            }
+
+            generateWinningNumbers() {
+                const numbers = this.generateNumbers(7, 1, 45);
+                return {
+                    mainNumbers: numbers.slice(0, 6).sort((a, b) => a - b),
+                    bonusNumber: numbers[6]
+                };
+            }
+        }
+
+        class LottoTicket {
+            constructor(numbers) {
+                LottoNumberValidator.validate(numbers);
+                this.numbers = [...numbers].sort((a, b) => a - b);
+            }
+
+            static fromManualInput(inputValue) {
+                const numbers = LottoParser.parseManualInput(inputValue);
+                return new LottoTicket(numbers);
+            }
+
+            static createAuto(machine) {
+                const numbers = machine.generateNumbers(6, 1, 45);
+                return new LottoTicket(numbers);
+            }
+
+            getNumbers() {
+                return [...this.numbers];
+            }
+        }
+
+        class LottoResultChecker {
+            static check(ticket, winningInfo) {
+                const userNumbers = ticket.getNumbers();
+                const { mainNumbers, bonusNumber } = winningInfo;
+
+                const matchedNumbers = userNumbers.filter(number => mainNumbers.includes(number));
+                const matchCount = matchedNumbers.length;
+                const isBonusMatched = userNumbers.includes(bonusNumber);
+
+                let rank = "낙첨";
+                let prize = "0원";
+
+                if (matchCount === 6) {
+                    rank = "1등";
+                    prize = "당첨금 변동";
+                } else if (matchCount === 5 && isBonusMatched) {
+                    rank = "2등";
+                    prize = "당첨금 변동";
+                } else if (matchCount === 5) {
+                    rank = "3등";
+                    prize = "당첨금 변동";
+                } else if (matchCount === 4) {
+                    rank = "4등";
+                    prize = "50,000원";
+                } else if (matchCount === 3) {
+                    rank = "5등";
+                    prize = "5,000원";
+                }
+
+                return {
+                    userNumbers,
+                    mainNumbers,
+                    bonusNumber,
+                    matchedNumbers,
+                    matchCount,
+                    isBonusMatched,
+                    rank,
+                    prize
+                };
+            }
+        }
+
+        class LottoUI {
+            constructor() {
+                this.manualInput = document.getElementById("manual-input");
+                this.manualButton = document.getElementById("manual-button");
+                this.autoButton = document.getElementById("auto-button");
+                this.resultButton = document.getElementById("result-button");
+
+                this.manualMessage = document.getElementById("manual-message");
+                this.autoMessage = document.getElementById("auto-message");
+                this.resultMessage = document.getElementById("result-message");
+            }
+
+            bindManualSubmit(handler) {
+                this.manualButton.addEventListener("click", handler);
+            }
+
+            bindAutoSubmit(handler) {
+                this.autoButton.addEventListener("click", handler);
+            }
+
+            bindResultCheck(handler) {
+                this.resultButton.addEventListener("click", handler);
+            }
+
+            getManualInputValue() {
+                return this.manualInput.value;
+            }
+
+            showManualMessage(message, isError = false) {
+                this.manualMessage.textContent = message;
+                this.manualMessage.className = isError ? "message error" : "message success";
+            }
+
+            showAutoMessage(message, isError = false) {
+                this.autoMessage.textContent = message;
+                this.autoMessage.className = isError ? "message error" : "message success";
+            }
+
+            clearMessages() {
+                this.manualMessage.textContent = "";
+                this.autoMessage.textContent = "";
+            }
+
+            clearResult() {
+                this.resultMessage.innerHTML = "";
+            }
+
+            showResultError(message) {
+                this.clearResult();
+                const errorText = document.createElement("p");
+                errorText.className = "error";
+                errorText.textContent = message;
+                this.resultMessage.appendChild(errorText);
+            }
+
+            showResult(result) {
+                this.clearResult();
+
+                const lines = [
+                    `당첨 번호: ${result.mainNumbers.join(", ")}`,
+                    `보너스 번호: ${result.bonusNumber}`,
+                    `내 번호: ${result.userNumbers.join(", ")}`,
+                    `일치 번호: ${result.matchedNumbers.length > 0 ? result.matchedNumbers.join(", ") : "없음"}`,
+                    `일치 개수: ${result.matchCount}개${result.isBonusMatched ? " (보너스 일치)" : ""}`,
+                    `등수: ${result.rank}`,
+                    `상금: ${result.prize}`
+                ];
+
+                lines.forEach(text => {
+                    const paragraph = document.createElement("p");
+                    paragraph.textContent = text;
+                    this.resultMessage.appendChild(paragraph);
+                });
+            }
+        }
+
+        class LottoApp {
+            constructor() {
+                this.machine = new LottoMachine();
+                this.ui = new LottoUI();
+                this.currentTicket = null;
+                this.winningInfo = this.machine.generateWinningNumbers();
+
+                console.log("당첨 번호:", this.winningInfo.mainNumbers, "보너스:", this.winningInfo.bonusNumber);
+            }
+
+            init() {
+                this.ui.bindManualSubmit(() => this.handleManualSubmit());
+                this.ui.bindAutoSubmit(() => this.handleAutoSubmit());
+                this.ui.bindResultCheck(() => this.handleResultCheck());
+            }
+
+            handleManualSubmit() {
+                this.ui.clearMessages();
+                this.ui.clearResult();
+
+                try {
+                    this.currentTicket = LottoTicket.fromManualInput(this.ui.getManualInputValue());
+                    this.ui.showManualMessage(
+                        `수동 번호가 확정되었습니다: ${this.currentTicket.getNumbers().join(", ")}`
+                    );
+                } catch (error) {
+                    this.currentTicket = null;
+                    this.ui.showManualMessage(error.message, true);
+                }
+            }
+
+            handleAutoSubmit() {
+                this.ui.clearMessages();
+                this.ui.clearResult();
+
+                try {
+                    this.currentTicket = LottoTicket.createAuto(this.machine);
+                    this.ui.showAutoMessage(
+                        `자동 번호가 생성되었습니다: ${this.currentTicket.getNumbers().join(", ")}`
+                    );
+                } catch (error) {
+                    this.currentTicket = null;
+                    this.ui.showAutoMessage("자동 번호 생성 중 오류가 발생했습니다.", true);
+                }
+            }
+
+            handleResultCheck() {
+                if (!this.currentTicket) {
+                    this.ui.showResultError("먼저 수동 또는 자동으로 번호를 생성해주세요.");
+                    return;
+                }
+
+                const result = LottoResultChecker.check(this.currentTicket, this.winningInfo);
+                this.ui.showResult(result);
+            }
+        }
+
+        const lottoApp = new LottoApp();
+        lottoApp.init();
+    </script>
+</body>
+</html>

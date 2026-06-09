@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>중세 서사시: 기사의 여정</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=EB+Garamond:ital@0;1&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --parchment: #f2e3c9;
+            --iron: #3e3e3e;
+            --gold: #d4af37;
+            --blood: #8a0707;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background: #1a1a1a; /* 어두운 성 내부 느낌 */
+            color: #2c2416;
+            font-family: 'EB Garamond', serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        /* 전체 게임 컨테이너 */
+        #game-screen {
+            width: 90%;
+            max-width: 1000px;
+            height: 85vh;
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), 
+                        url('https://images.unsplash.com/photo-1599423300746-b62533397364?auto=format&fit=crop&q=80&w=1500'); /* 성곽 배경 */
+            background-size: cover;
+            border: 8px double var(--gold);
+            display: grid;
+            grid-template-columns: 250px 1fr;
+            grid-template-rows: 1fr 100px;
+            box-shadow: 0 0 50px rgba(0,0,0,0.8);
+        }
+
+        /* 왼쪽: 캐릭터 정보창 */
+        #sidebar {
+            background: rgba(40, 30, 20, 0.9);
+            border-right: 3px solid var(--gold);
+            padding: 20px;
+            color: var(--parchment);
+            text-align: center;
+        }
+
+        .status-box {
+            border: 1px solid var(--gold);
+            padding: 10px;
+            margin-bottom: 20px;
+            font-family: 'Cinzel', serif;
+        }
+
+        .bar {
+            width: 100%;
+            height: 10px;
+            background: #333;
+            margin-top: 5px;
+            border-radius: 5px;
+        }
+        .hp-inner { width: 80%; height: 100%; background: var(--blood); border-radius: 5px; }
+
+        /* 메인 로그창: 양피지 느낌 */
+        #chat-log {
+            padding: 30px;
+            overflow-y: auto;
+            background-color: var(--parchment);
+            margin: 20px;
+            border-radius: 5px;
+            box-shadow: inset 0 0 30px rgba(0,0,0,0.2);
+            line-height: 1.8;
+            font-size: 1.2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .system-msg { color: var(--blood); font-weight: bold; font-family: 'Cinzel', serif; }
+        .npc-msg { color: #3e2723; border-left: 3px solid #3e2723; padding-left: 10px; }
+        .player-msg { color: #1b5e20; text-align: right; }
+
+        /* 하단 입력창 */
+        #input-area {
+            grid-column: span 2;
+            background: #222;
+            display: flex;
+            padding: 15px;
+            gap: 10px;
+            border-top: 3px solid var(--gold);
+        }
+
+        input {
+            flex: 1;
+            background: #333;
+            border: 1px solid var(--gold);
+            color: var(--parchment);
+            padding: 10px 20px;
+            font-size: 1.1rem;
+            outline: none;
+        }
+
+        button {
+            background: var(--gold);
+            color: #000;
+            border: none;
+            padding: 0 30px;
+            font-family: 'Cinzel', serif;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover { background: #fff; }
+
+        /* 촛불 깜빡임 효과 애니메이션 */
+        @keyframes flicker {
+            0% { opacity: 0.9; }
+            50% { opacity: 1; }
+            100% { opacity: 0.95; }
+        }
+        .flicker { animation: flicker 0.1s infinite; }
+    </style>
+</head>
+<body>
+
+    <div id="game-screen">
+        <div id="sidebar">
+            <h2 style="font-family: 'Cinzel'; color: var(--gold);">엄현호 경</h2>
+            <div class="status-box">
+                <div>HP</div>
+                <div class="bar"><div class="hp-inner"></div></div>
+            </div>
+            <div class="status-box">
+                <div style="color: var(--gold);">GOLD: 550💰</div>
+            </div>
+            <div style="font-size: 0.9rem; color: #888; margin-top: 50px;">
+                현재 위치:<br> 카멜롯 성 외곽
+            </div>
+        </div>
+
+        <div id="chat-log" class="flicker">
+            <div class="system-msg">[시스템] 서사시가 시작되었습니다. 2026년의 태양이 성벽 위로 떠오릅니다.</div>
+            <div class="npc-msg"><strong>성문지기:</strong> "멈춰라! 이 성에 발을 들이려면 통행증이 있거나, 네 용맹함을 증명해야 한다. 너는 누구냐?"</div>
+        </div>
+
+        <div id="input-area">
+            <input type="text" id="player-input" placeholder="무엇을 하시겠습니까? (예: 칼을 뽑는다, 통행증을 보여준다)">
+            <button onclick="sendAction()">행동하기</button>
+        </div>
+    </div>
+
+    <script>
+        const log = document.getElementById('chat-log');
+        const input = document.getElementById('player-input');
+
+        function sendAction() {
+            if (input.value.trim() === "") return;
+
+            // 1. 플레이어 행동 추가
+            const pMsg = document.createElement('div');
+            pMsg.className = 'player-msg';
+            pMsg.innerHTML = `> <em>${input.value}</em>`;
+            log.appendChild(pMsg);
+
+            // 2. 간단한 시나리오 반응 (예시)
+            setTimeout(() => {
+                const sysMsg = document.createElement('div');
+                sysMsg.className = 'system-msg';
+                sysMsg.innerText = "[알림] 주사위를 굴립니다... 성공!";
+                log.appendChild(sysMsg);
+                
+                const nMsg = document.createElement('div');
+                nMsg.className = 'npc-msg';
+                nMsg.innerHTML = `<strong>성문지기:</strong> "오... 그 눈빛을 보니 보통내기가 아니군. 지나가도 좋다."`;
+                log.appendChild(nMsg);
+                
+                log.scrollTop = log.scrollHeight; // 스크롤 하단 고정
+            }, 800);
+
+            input.value = "";
+        }
+
+        // 엔터키 지원
+        input.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') sendAction();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h2>Todo List</h2>
+    <input type="text" id="todoInput" placeholder="할 일을 입력하세요">
+    <button id="addBtn">추가</button>
+    <button id="clearBtn">전체삭제</button>
+    <div id="todoDisplay">할일이 없어요</div>
+</body>
+</html>
+<script>
+    document.addEventListener('DOMContentLoaded', ()=>{
+        //의사코드
+        //1. 할 일을 입력한다.
+        const todoLists = []
+        const todoInput = document.getElementById('todoInput')
+        const addBtn = document.getElementById('addBtn')
+        const clearBtn = document.getElementById('clearBtn')
+        let todoDisplay = document.getElementById('todoDisplay')
+
+        //해야할 작업은 할일추가, 전체출력, 전체삭제
+        //역할을 분리하자..
+        // function renderTodoLists(){
+        //     //배열의 갑을 문자열로 합쳐서 출력한다.
+        //     // todoDisplay.textContent = todoLists.join(', ')
+        //     let todoListsString;
+        //     for(let i=0; i<todoLists.length; i++){
+        //         let temp = String(i)+ ':'+ todoLists[i];
+        //         todoListsString += temp;
+        //     }
+        //     todoDisplay.textContent = todoListsString
+        // }
+        function renderTodoLists(){
+            todoDisplay.textContent = todoLists.map((value,index) =>{return `${index}. ${value}`}).join('\n') ;
+            //todoLists라는 원본배열을 map을 통하여 value,index형태로 바꿔 
+            //새로운 배열을 만들었고 새로운 배열에 join메서드로
+            //문자열을 만들었다 \n은 줄바꿈을 의미한다
+            // let html = todoLists.map((value,index) =>{return `<div>${index}. ${value}</div>`}).join('\n') ;
+            // todoDisplay.innerHTML = html;
+            //값을 합쳐라 줄바꿈
+            //map todoLists 순회해서 값을 변경해라.. 원본은 변경안됨
+            //(value,index )파라미터.. 0번 부터 순회하면서
+            //값과 인덱스 번호를 가져와요.
+            //처리는 { } 정의합니다. 인덱스 번호. 값으로 값을 변경
+        }
+        function clearToLists(){
+            //배열 초기화
+            todoLists.length=0;
+        }
+
+        //배열의 값을 추가
+        function addTodoLists(value){
+            todoLists.push(value)
+            //디버깅
+            console.log(todoLists)
+        }
+        //할일 추가
+        addBtn.addEventListener('click', ()=>{
+            const todo = todoInput.value;
+            if(todo ===''){
+                alert('할 일을 입력')
+                return;
+            }
+            addTodoLists(todo);
+            renderTodoLists();
+        })
+        //전체삭제
+        clearBtn.addEventListener('click',()=>{
+            clearToLists()
+            renderTodoLists();
+
+
+        })
+    })
+</script>

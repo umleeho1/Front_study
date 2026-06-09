@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <!-- 컴파일 언어는 원시프로그램을 목적프로그램으로 만들고 목적프로그램을 실행한다.
+     종류: 자바 ,c,node.js
+     인터프리터 언어는 원시프로그램을 한 줄 씩 해석하면서 실행한다.
+     종류: html,python,js
+     
+     js는 클라이언트에서 웹브라우저로 소스를 해석해서 출력
+     node.js는 서버급에서 자바스크립트로 서버를 운용할 수 있다.
+
+     지금 제 수업의 컨셉은 코드의 이해..
+
+     -->
+    
+     <h2>간단한 계산 SPA</h2>
+     <input type="text" id="num1" placeholder="숫자1">
+     <input type="text" id="num2" placeholder="숫자2">
+     <button id="calcBtn">계산</button>
+     <div id = "calcResult"></div>
+</body>
+</html>
+<script>
+// 
+const num1 = document.getElementById('num1');
+const num2 = document.getElementById('num2');
+const btn = document.getElementById('calcBtn');
+const display = document.getElementById('calcResult');
+console.log(num1,num2,typeof(num1),typeof(num2));
+
+btn.addEventListener('click',()=>{
+    //왜 아래 변수는 여기에서 선언 했느냐 값을 가져올거라서
+    //전역에서 값을 사용하지 않는다.
+    // const numData1 = num1.value;
+    // const numData2 = num2.value;
+
+    
+    // 개발자의 좋은 습관.. 항상 찍어 보는 것..
+    // 이유? 입력된 값이 리딩되느냐? 그 값의 타입을 어떻게 인식하느냐
+    // alert(typeof(numData1));
+    // alert(numData2);
+    // alert(numData1+numData2);
+    //나는 사칙연산을 원해.. 근데 답이 내가 원하는 값이 아니야
+    // 내가 갖고 있는 지식을 가지고 해결하면 베스트
+    //사칙연산은 문자열이 아니라.. 숫자가 되어야하네
+    // 기술: 형변환
+    // 문자열을 숫자로 형변환하는데
+    // 2개의 방법을 공부했다.. 하나더 있다. parseFloat
+    //암튼 여기중에 하나 선택한다.. 그 메서드 암기하면 좋지만
+    //암기가안되면 찾아서 쓰면 되죠..
+    let numData1 = Number(num1.value); // 숫자처럼 생긴 문자열만 가능
+    console.log(numData1,typeof(numData1));
+    let numData2 = parseInt(num2.value); // 문자열에서 숫자만 가져옴
+    console.log(numData2,typeof(numData2));
+
+    //사칙연산으로 계산
+    const sum = numData1 + numData2;
+    const diff = numData1 - numData2;
+    const prod = numData1 * numData2;
+
+    // const div = a/b;
+    // 실무적인 관점은 b가0이라면.. 안되는데.. 예측.
+    // 삼항연산자
+    const div = numData2 != 0 ? numData1/numData2: "error";
+    //
+    display.textContent = `${sum},${diff},${prod},${div}`;
+});
+
+
+
+
+</script>
